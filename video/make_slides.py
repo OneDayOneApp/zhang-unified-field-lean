@@ -145,7 +145,7 @@ def main():
         ("plain", "已证部分与标准电动力学、引力同构：没有可区分的新预言"),
         ("plain", "核力扇区只能靠外加屏蔽边界条件装进来，且 μ 是自由参数"),
         ("ok", "复核：lake build；lake env lean ChecklistAudit.lean"),
-    ], note="文档：README.md（清单）· CHECKLIST.md（逐条索引）· CONCLUSION.md（结题报告）")))
+    ], note="文档：README.md（总文档）· CHECKLIST.md（逐条索引）")))
     for name, im in slides:
         im.save(f"video/slides/slide_{name}.png")
     print("saved", len(slides), "slides")
