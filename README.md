@@ -1,5 +1,7 @@
 # 张祥前《统一场论》的 Lean 4 形式化
 
+[**中文**](README.md) | [English](README.en.md)
+
 以[第 7 版整理修订本](https://zhangxiangqian.me/files/统一场论（中理排版新）.pdf)为底本，用 Lean 4 + Mathlib 逐条转写并验证。
 
 本文件是**唯一的总文档**：范围与方法、现状、原文公式核算、六条实质性结论、三扇区合流、逐条清单与复现方式都在这里。逐条可核验索引（每条对应的 Lean 声明、文件与前提）见 [CHECKLIST.md](CHECKLIST.md)。
