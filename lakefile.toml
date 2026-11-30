@@ -1,0 +1,94 @@
+name = "zhang_unified_field"
+defaultTargets = ["UnifiedField", "Vec3Calculus", "HelixCalculus", "MomentumCalculus", "GravityCalculus", "LorentzReal", "FieldChecks", "MovingFieldCalculus", "NuclearFieldChecks", "SolidAngleMeasure", "PointChargeSource", "InertialForceChecks", "HelixSourceChecks", "NuclearComparison", "CommonSourceChecks", "MovingChargeFlux", "MaxwellSourceReduction", "MovingChargeIntegrability", "CommonSourceLaw", "SectorSource", "NuclearCoupling", "NuclearSource", "SectorMerge", "StreamlineFamily", "EllipsoidArea", "EllipsoidFlux", "SurfaceMeasure", "BoxFlux", "FieldSmooth"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "UnifiedField"
+
+[[lean_lib]]
+name = "HelixCalculus"
+
+[[lean_lib]]
+name = "Vec3Calculus"
+
+[[lean_lib]]
+name = "MomentumCalculus"
+
+[[lean_lib]]
+name = "GravityCalculus"
+
+[[lean_lib]]
+name = "LorentzReal"
+
+[[lean_lib]]
+name = "FieldChecks"
+
+[[lean_lib]]
+name = "MovingFieldCalculus"
+
+[[lean_lib]]
+name = "NuclearFieldChecks"
+
+[[lean_lib]]
+name = "SolidAngleMeasure"
+
+[[lean_lib]]
+name = "PointChargeSource"
+
+[[lean_lib]]
+name = "InertialForceChecks"
+
+[[lean_lib]]
+name = "HelixSourceChecks"
+
+[[lean_lib]]
+name = "NuclearComparison"
+
+[[lean_lib]]
+name = "CommonSourceChecks"
+
+[[lean_lib]]
+name = "MovingChargeFlux"
+
+[[lean_lib]]
+name = "MaxwellSourceReduction"
+
+[[lean_lib]]
+name = "MovingChargeIntegrability"
+
+[[lean_lib]]
+name = "CommonSourceLaw"
+
+[[lean_lib]]
+name = "SectorSource"
+
+[[lean_lib]]
+name = "NuclearCoupling"
+
+[[lean_lib]]
+name = "NuclearSource"
+
+[[lean_lib]]
+name = "SectorMerge"
+
+[[lean_lib]]
+name = "StreamlineFamily"
+
+[[lean_lib]]
+name = "EllipsoidArea"
+
+[[lean_lib]]
+name = "EllipsoidFlux"
+
+[[lean_lib]]
+name = "SurfaceMeasure"
+
+[[lean_lib]]
+name = "BoxFlux"
+
+[[lean_lib]]
+name = "FieldSmooth"

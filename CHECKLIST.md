@@ -1,0 +1,89 @@
+# 逐条核验清单
+
+本文件是 [README.md](README.md) 中勾选清单的**可核验索引**：每一条都列出对应的 Lean 声明，
+名称全部由 [ChecklistAudit.lean](ChecklistAudit.lean) 自动 `#check` 与 `#print axioms`。
+
+- 状态：`[x]` 已证 / `[ ]` 未决
+- 「范围」列写出该条成立所需的前提或限制
+- 复核方式见文末
+
+---
+
+## P1 · 动量导数与力（5/5）
+
+| # | 条目 | 状态 | 关键声明 | 文件 | 范围 |
+| --- | --- | --- | --- | --- | --- |
+| P1-1 | §5.2 四个带符号候选项 | [x] | `MomentumTerms`、`momentumTerms`、`magneticLorentzForce` | `FieldChecks` | 同一参考系；SI 下两项单位均为 N |
+| P1-2 | 电场力对应条件 | [x] | `electric_match_iff` | `FieldChecks` | 电荷非零 |
+| P1-3 | 磁场力必要条件 | [x] | `magnetic_match_forces_mass_rate_zero`、`mass_terms_zero`、`magnetic_candidate_at_rest` | `FieldChecks` | 速度平方非零 |
+| P1-4 | 惯性项与引力的符号 | [x] | `testBodyGravityForce`、`inertial_balances_gravity_iff`、`inertial_equals_gravity_iff` | `InertialForceChecks` | 质量非零；同一参考系与测试质量 |
+| P1-5 | 核力耦合律及其后果 | [x] | `nuclearForce`、`nuclearForce_eq_momentumCandidate`、`nuclearForce_at_rest`、`nuclearForce_constant_radius`、`nuclearForce_tangential`、`no_radial_from_scalar_coupling` | `NuclearCoupling` | 标量耦合；结论为负面（切向、∝速度） |
+
+## P2 · 场与源（12/13）
+
+| # | 条目 | 状态 | 关键声明 | 文件 | 范围 |
+| --- | --- | --- | --- | --- | --- |
+| P2-1 | 位移线密度 | [x] | `common_density_iff`、`uniform_density_eq_average`、`total_count_does_not_imply_uniform`、`uniform_angular_density_average` | `FieldChecks`、`SolidAngleMeasure` | 角测度非零 |
+| P2-2 | 引力通量 | [x] | `gravity_radial`、`gravity_spherical_flux`、`gravity_flux_from_count`、`gravity_sphere_integral` | `UnifiedField`、`SolidAngleMeasure` | 半径与全立体角非零 |
+| P2-3 | 匀速运动电荷的麦克斯韦方程 | [x] | `movingElectricAt_spatial`、`movingElectricAt_time`、`movingMagneticAt_derivatives`、`moving_fields_maxwell_at_derivatives` | `MovingFieldCalculus`、`FieldChecks` | 分母 `ellipsoidSq > 0`；c = 1 |
+| P2-4 | 核力猜想的两条推论 | [x] | `NuclearFieldHypothesis`、`nuclear_hypothesis_at_rest`、`nuclear_hypothesis_constant_radius` | `NuclearFieldChecks` | 第 9 章对应假设 |
+| P2-5 | 螺旋够不到轴线/球冠 | [x] | `helix_misses_axis`、`helix_no_axial_sphere_point`、`helix_misses_off_cylinder` | `HelixSourceChecks` | 半径非零；单位圆条件 |
+| P2-6 | 流线族的方向、权重、计数测度 | [x] | `LineFamily`、`mass_of_uniform_family`、`induced_flux_from_count`、`familyMass_independent_of_directions`、`no_common_density_of_unequal_weights`、`inducedField_flux` | `StreamlineFamily` | 总角测度非零 |
+| P2-7 | 狄拉克源与弱连续性 | [x] | `chargeWorldline`、`chargeSourceAction`、`moving_charge_weak_continuity_boundary`、`moving_charge_weak_continuity` | `PointChargeSource` | 测试函数在时间端点消失 |
+| P2-8 | 椭球电通量与磁通 | [x] | `chargeEllipsoidPoint`、`chargeEllipsoidAreaVector`、`moving_electric_ellipsoid_normal`、`moving_magnetic_ellipsoid_normal`、`moving_charge_ellipsoid_flux` | `MovingChargeFlux` | 参考球测度模型；半径、介电常数、全立体角非零 |
+| P2-9 | 分布可用的线性化简 | [x] | `moduleDivergence`、`moduleCurl`、`axisMagneticColumn`、`ampere_from_gauss_for_translation`、`magnetic_gauss_from_longitudinal_faraday` | `MaxwellSourceReduction` | 模层面，适用于分布 |
+| P2-10 | 逆平方界、局部可积、配对 | [x] | `movingElectricCoordinate_bound`、`movingElectricCoordinate_locallyIntegrable`、`movingMagneticCoordinates_locallyIntegrable`、`movingElectricCoordinate_integrable_against_test` | `MovingChargeIntegrability` | `s > 0`，`s² = 1 − β²`（亚光速） |
+| P2-11 | 定半径切向场对比 Yukawa | [x] | `yukawaRadialForce`、`yukawaRadialForce_nonzero`、`nuclear_tangential_differs_from_yukawa` | `NuclearComparison` | 耦合、半径、质量为正；标量转换系数 |
+| P2-12 | 独立核力源与边界条件 | [x] | `screening`、`screenedCoupling`、`nuclearField`、`nuclearField_radial`、`nuclearField_radial_eq_yukawa`、`nuclearField_attractive`、`screenedCoupling_decay`、`ansatz_depends_on_velocity`、`nuclearField_flux` | `NuclearSource` | 屏蔽因子为独立边界条件 |
+| P2-13 | 分布形式的电高斯定律与法拉第定律 | [ ] | 见下方分解 | `EllipsoidArea`、`EllipsoidFlux`、`SurfaceMeasure`、`BoxFlux` | 尚未完成 |
+
+### P2-13 的四步分解
+
+| 子项 | 状态 | 关键声明 |
+| --- | --- | --- |
+| (a) 几何核心：面积元 = 余因子向量 | [x] | `sphereParam`、`cofactorVector`、`sphere_cross`、`ellipsoid_cross`、`area_scaling` |
+| (a) 面积分桥接 | [x] | `areaFactor`、`ellipsoidUnitNormal`、`flux_integrand_eq`、`flux_as_surface_integral`、`moving_charge_surface_flux` |
+| (a) 曲面测度与换元 | [x] | `ellipsoidSurfaceMeasure`、`integral_ellipsoidSurfaceMeasure` |
+| (b) 分部积分的地基 | [x] | `MeasureTheory.flux_zero_of_divergence_free` |
+| (b) 电场分量的连续性与 C¹ | [x] | `Qsq`、`contDiffOn_Qsq`、`fieldComponent`、`continuousOn_fieldComponent`、`contDiffOn_fieldComponent`、`fieldComponent_vec3Coords` |
+| (b) 组装成向量值 + `HasFDerivAt` | [x] | `fieldCoords`、`contDiffOn_fieldCoords`、`continuousOn_fieldCoords`、`hasFDerivAt_fieldCoords` |
+| (b) 散度为零 + 盒子实例化 | [ ] | 入口已建立：`shiftC`、`fieldCoords_shift`（坐标场沿直线 = 原电场沿 `shiftedPoint`，逐分量 `rfl`）。待做：用 `HasDerivAt.prodMk` 组装直线导数、经 `HasFDerivAt.comp_hasDerivAt` 与投影得到 `fderiv` 的迹，再用 `movingElectricAt_directional` 的显式导数与唯一性对上，最后实例化 `flux_zero_of_divergence_free` |
+| (b) 切壳或 ε-邻域极限 | [ ] | 待做：盒子拼接的面上抵消 |
+| (c) 边界极限 → δ 源 | [ ] | 待做 |
+| (d) 实例化 `MaxwellSourceReduction` | [ ] | 待做 |
+
+## P3 · 共同假设及其局限（8/8）
+
+| # | 条目 | 状态 | 关键声明 | 文件 | 范围 |
+| --- | --- | --- | --- | --- | --- |
+| P3-1 | 共同运动模型与电荷独立 | [x] | `momentum_does_not_fix_electric_source` | `FieldChecks` | 相同动量数据可配两种电荷 |
+| P3-2 | 不可唯一预测 | [x] | `no_electric_predictor_from_momentum_data` | `CommonSourceChecks` | 力度取决于「共同数据」签名 |
+| P3-3 | 记录场的额外输入 | [x] | `geometricMass`、`coulombField`、`NuclearFieldHypothesis` | `UnifiedField`、`NuclearFieldChecks` | 定义层面，无单独定理 |
+| P3-4 | 共同源的代数形式 | [x] | `CountedSource`、`CountedSource.strength`、`CountedSource.geometricMass_eq_strength` | `CommonSourceLaw` | 角测度非零 |
+| P3-5 | 共同的几何核 | [x] | `inverse_square_flux`、`gravity_flux_common_kernel`、`coulomb_flux_common_kernel` | `CommonSourceLaw` | 常数 κ；参考球测度 |
+| P3-6 | 标量计数的代价 | [x] | `CountedSource.strength_div_eq_coupling_div`、`CountedSource.charge_mass_ratio_universal`、`CountedSource.ratio_variation_needs_sector_data`、`SignedSource.scalar_cannot_separate` | `CommonSourceLaw`、`SectorSource` | 耦合非零；计数值非零 |
+| P3-7 | 扇区化共同源 | [x] | `SignedSource`、`SignedSource.mass`、`SignedSource.charge`、`SignedSource.ofMassCharge`、`SignedSource.realizes_any_pair`、`SignedSource.realizes_any_ratio`、`SignedSource.no_ratio_constraint`、`SignedSource.counts_roundtrip`、`signed_source_flux` | `SectorSource` | 特征 ≠ 2（`2 ≠ 0`） |
+| P3-8 | 三个扇区合流 | [x] | `sectorStrength`、`angularDensity`、`gravity_is_sectorStrength`、`uniform_density_strength`、`mass_is_sectorStrength`、`charge_is_sectorStrength`、`screenedDensity`、`nuclearStrength`、`nuclearStrength_eq_screenedCoupling`、`screenedDensity_zero`、`nuclearStrength_flux` | `SectorMerge` | `μ = 0` 时退回均匀密度 |
+
+---
+
+## 汇总
+
+| 指标 | 值 |
+| --- | --- |
+| 已勾选 | 25 |
+| 未决 | 1（P2-13，其中 (a) 已全部完成） |
+| 登记模块 | 29 |
+| 定理 | 152 |
+| 登记代码行 | 2679 |
+
+## 复核方式
+
+```bash
+export PATH="$HOME/.elan/bin:$PATH"
+lake build                          # 全项目构建
+lake env lean ChecklistAudit.lean   # 对上表全部声明做 #check 与 #print axioms
+```
+
+`ChecklistAudit.lean` 的输出应满足：0 错误、无 `sorryAx`、axiom 足迹只有
+`propext`、`Classical.choice`、`Quot.sound`。

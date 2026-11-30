@@ -1,0 +1,286 @@
+import UnifiedField
+import Vec3Calculus
+import HelixCalculus
+import MomentumCalculus
+import GravityCalculus
+import LorentzReal
+import FieldChecks
+import MovingFieldCalculus
+import NuclearFieldChecks
+import SolidAngleMeasure
+import PointChargeSource
+import InertialForceChecks
+import HelixSourceChecks
+import NuclearComparison
+import CommonSourceChecks
+import MovingChargeFlux
+import MaxwellSourceReduction
+import MovingChargeIntegrability
+import CommonSourceLaw
+import SectorSource
+import NuclearCoupling
+import NuclearSource
+import SectorMerge
+import StreamlineFamily
+import EllipsoidArea
+import EllipsoidFlux
+import SurfaceMeasure
+import BoxFlux
+import FieldSmooth
+
+/-! 逐条核验：CHECKLIST.md 中列出的每个声明都必须存在，且公理足迹干净。 -/
+
+#check @ZhangUnifiedField.MomentumTerms
+#check @ZhangUnifiedField.momentumTerms
+#check @ZhangUnifiedField.magneticLorentzForce
+#check @ZhangUnifiedField.electric_match_iff
+#check @ZhangUnifiedField.magnetic_match_forces_mass_rate_zero
+#check @ZhangUnifiedField.mass_terms_zero
+#check @ZhangUnifiedField.magnetic_candidate_at_rest
+#check @ZhangUnifiedField.testBodyGravityForce
+#check @ZhangUnifiedField.inertial_balances_gravity_iff
+#check @ZhangUnifiedField.inertial_equals_gravity_iff
+#check @ZhangUnifiedField.nuclearForce
+#check @ZhangUnifiedField.nuclearForce_eq_momentumCandidate
+#check @ZhangUnifiedField.nuclearForce_at_rest
+#check @ZhangUnifiedField.nuclearForce_constant_radius
+#check @ZhangUnifiedField.nuclearForce_tangential
+#check @ZhangUnifiedField.no_radial_from_scalar_coupling
+#check @ZhangUnifiedField.common_density_iff
+#check @ZhangUnifiedField.uniform_density_eq_average
+#check @ZhangUnifiedField.total_count_does_not_imply_uniform
+#check @ZhangUnifiedField.uniform_angular_density_average
+#check @ZhangUnifiedField.gravity_radial
+#check @ZhangUnifiedField.gravity_spherical_flux
+#check @ZhangUnifiedField.gravity_flux_from_count
+#check @ZhangUnifiedField.gravity_sphere_integral
+#check @ZhangUnifiedField.movingElectricAt_spatial
+#check @ZhangUnifiedField.movingElectricAt_time
+#check @ZhangUnifiedField.movingMagneticAt_derivatives
+#check @ZhangUnifiedField.moving_fields_maxwell_at_derivatives
+#check @ZhangUnifiedField.NuclearFieldHypothesis
+#check @ZhangUnifiedField.nuclear_hypothesis_at_rest
+#check @ZhangUnifiedField.nuclear_hypothesis_constant_radius
+#check @ZhangUnifiedField.helix_misses_axis
+#check @ZhangUnifiedField.helix_no_axial_sphere_point
+#check @ZhangUnifiedField.helix_misses_off_cylinder
+#check @ZhangUnifiedField.LineFamily
+#check @ZhangUnifiedField.mass_of_uniform_family
+#check @ZhangUnifiedField.induced_flux_from_count
+#check @ZhangUnifiedField.familyMass_independent_of_directions
+#check @ZhangUnifiedField.no_common_density_of_unequal_weights
+#check @ZhangUnifiedField.inducedField_flux
+#check @ZhangUnifiedField.chargeWorldline
+#check @ZhangUnifiedField.chargeSourceAction
+#check @ZhangUnifiedField.moving_charge_weak_continuity_boundary
+#check @ZhangUnifiedField.moving_charge_weak_continuity
+#check @ZhangUnifiedField.chargeEllipsoidPoint
+#check @ZhangUnifiedField.chargeEllipsoidAreaVector
+#check @ZhangUnifiedField.moving_electric_ellipsoid_normal
+#check @ZhangUnifiedField.moving_magnetic_ellipsoid_normal
+#check @ZhangUnifiedField.moving_charge_ellipsoid_flux
+#check @ZhangUnifiedField.moduleDivergence
+#check @ZhangUnifiedField.moduleCurl
+#check @ZhangUnifiedField.axisMagneticColumn
+#check @ZhangUnifiedField.ampere_from_gauss_for_translation
+#check @ZhangUnifiedField.magnetic_gauss_from_longitudinal_faraday
+#check @ZhangUnifiedField.movingElectricCoordinate_bound
+#check @ZhangUnifiedField.movingElectricCoordinate_locallyIntegrable
+#check @ZhangUnifiedField.movingMagneticCoordinates_locallyIntegrable
+#check @ZhangUnifiedField.movingElectricCoordinate_integrable_against_test
+#check @ZhangUnifiedField.yukawaRadialForce
+#check @ZhangUnifiedField.yukawaRadialForce_nonzero
+#check @ZhangUnifiedField.nuclear_tangential_differs_from_yukawa
+#check @ZhangUnifiedField.screening
+#check @ZhangUnifiedField.screenedCoupling
+#check @ZhangUnifiedField.nuclearField
+#check @ZhangUnifiedField.nuclearField_radial
+#check @ZhangUnifiedField.nuclearField_radial_eq_yukawa
+#check @ZhangUnifiedField.nuclearField_attractive
+#check @ZhangUnifiedField.screenedCoupling_decay
+#check @ZhangUnifiedField.ansatz_depends_on_velocity
+#check @ZhangUnifiedField.nuclearField_flux
+#check @ZhangUnifiedField.sphereParam
+#check @ZhangUnifiedField.cofactorVector
+#check @ZhangUnifiedField.sphere_cross
+#check @ZhangUnifiedField.ellipsoid_cross
+#check @ZhangUnifiedField.area_scaling
+#check @ZhangUnifiedField.areaFactor
+#check @ZhangUnifiedField.ellipsoidUnitNormal
+#check @ZhangUnifiedField.flux_integrand_eq
+#check @ZhangUnifiedField.flux_as_surface_integral
+#check @ZhangUnifiedField.moving_charge_surface_flux
+#check @ZhangUnifiedField.ellipsoidSurfaceMeasure
+#check @ZhangUnifiedField.integral_ellipsoidSurfaceMeasure
+#check @ZhangUnifiedField.momentum_does_not_fix_electric_source
+#check @ZhangUnifiedField.no_electric_predictor_from_momentum_data
+#check @ZhangUnifiedField.geometricMass
+#check @ZhangUnifiedField.coulombField
+#check @ZhangUnifiedField.CountedSource
+#check @ZhangUnifiedField.CountedSource.strength
+#check @ZhangUnifiedField.CountedSource.geometricMass_eq_strength
+#check @ZhangUnifiedField.inverse_square_flux
+#check @ZhangUnifiedField.gravity_flux_common_kernel
+#check @ZhangUnifiedField.coulomb_flux_common_kernel
+#check @ZhangUnifiedField.CountedSource.strength_div_eq_coupling_div
+#check @ZhangUnifiedField.CountedSource.charge_mass_ratio_universal
+#check @ZhangUnifiedField.CountedSource.ratio_variation_needs_sector_data
+#check @ZhangUnifiedField.SignedSource.scalar_cannot_separate
+#check @ZhangUnifiedField.SignedSource
+#check @ZhangUnifiedField.SignedSource.mass
+#check @ZhangUnifiedField.SignedSource.charge
+#check @ZhangUnifiedField.SignedSource.ofMassCharge
+#check @ZhangUnifiedField.SignedSource.realizes_any_pair
+#check @ZhangUnifiedField.SignedSource.realizes_any_ratio
+#check @ZhangUnifiedField.SignedSource.no_ratio_constraint
+#check @ZhangUnifiedField.SignedSource.counts_roundtrip
+#check @ZhangUnifiedField.signed_source_flux
+#check @ZhangUnifiedField.sectorStrength
+#check @ZhangUnifiedField.angularDensity
+#check @ZhangUnifiedField.gravity_is_sectorStrength
+#check @ZhangUnifiedField.uniform_density_strength
+#check @ZhangUnifiedField.mass_is_sectorStrength
+#check @ZhangUnifiedField.charge_is_sectorStrength
+#check @ZhangUnifiedField.screenedDensity
+#check @ZhangUnifiedField.nuclearStrength
+#check @ZhangUnifiedField.nuclearStrength_eq_screenedCoupling
+#check @ZhangUnifiedField.screenedDensity_zero
+#check @ZhangUnifiedField.nuclearStrength_flux
+#print axioms ZhangUnifiedField.MomentumTerms
+#print axioms ZhangUnifiedField.momentumTerms
+#print axioms ZhangUnifiedField.magneticLorentzForce
+#print axioms ZhangUnifiedField.electric_match_iff
+#print axioms ZhangUnifiedField.magnetic_match_forces_mass_rate_zero
+#print axioms ZhangUnifiedField.mass_terms_zero
+#print axioms ZhangUnifiedField.magnetic_candidate_at_rest
+#print axioms ZhangUnifiedField.testBodyGravityForce
+#print axioms ZhangUnifiedField.inertial_balances_gravity_iff
+#print axioms ZhangUnifiedField.inertial_equals_gravity_iff
+#print axioms ZhangUnifiedField.nuclearForce
+#print axioms ZhangUnifiedField.nuclearForce_eq_momentumCandidate
+#print axioms ZhangUnifiedField.nuclearForce_at_rest
+#print axioms ZhangUnifiedField.nuclearForce_constant_radius
+#print axioms ZhangUnifiedField.nuclearForce_tangential
+#print axioms ZhangUnifiedField.no_radial_from_scalar_coupling
+#print axioms ZhangUnifiedField.common_density_iff
+#print axioms ZhangUnifiedField.uniform_density_eq_average
+#print axioms ZhangUnifiedField.total_count_does_not_imply_uniform
+#print axioms ZhangUnifiedField.uniform_angular_density_average
+#print axioms ZhangUnifiedField.gravity_radial
+#print axioms ZhangUnifiedField.gravity_spherical_flux
+#print axioms ZhangUnifiedField.gravity_flux_from_count
+#print axioms ZhangUnifiedField.gravity_sphere_integral
+#print axioms ZhangUnifiedField.movingElectricAt_spatial
+#print axioms ZhangUnifiedField.movingElectricAt_time
+#print axioms ZhangUnifiedField.movingMagneticAt_derivatives
+#print axioms ZhangUnifiedField.moving_fields_maxwell_at_derivatives
+#print axioms ZhangUnifiedField.NuclearFieldHypothesis
+#print axioms ZhangUnifiedField.nuclear_hypothesis_at_rest
+#print axioms ZhangUnifiedField.nuclear_hypothesis_constant_radius
+#print axioms ZhangUnifiedField.helix_misses_axis
+#print axioms ZhangUnifiedField.helix_no_axial_sphere_point
+#print axioms ZhangUnifiedField.helix_misses_off_cylinder
+#print axioms ZhangUnifiedField.LineFamily
+#print axioms ZhangUnifiedField.mass_of_uniform_family
+#print axioms ZhangUnifiedField.induced_flux_from_count
+#print axioms ZhangUnifiedField.familyMass_independent_of_directions
+#print axioms ZhangUnifiedField.no_common_density_of_unequal_weights
+#print axioms ZhangUnifiedField.inducedField_flux
+#print axioms ZhangUnifiedField.chargeWorldline
+#print axioms ZhangUnifiedField.chargeSourceAction
+#print axioms ZhangUnifiedField.moving_charge_weak_continuity_boundary
+#print axioms ZhangUnifiedField.moving_charge_weak_continuity
+#print axioms ZhangUnifiedField.chargeEllipsoidPoint
+#print axioms ZhangUnifiedField.chargeEllipsoidAreaVector
+#print axioms ZhangUnifiedField.moving_electric_ellipsoid_normal
+#print axioms ZhangUnifiedField.moving_magnetic_ellipsoid_normal
+#print axioms ZhangUnifiedField.moving_charge_ellipsoid_flux
+#print axioms ZhangUnifiedField.moduleDivergence
+#print axioms ZhangUnifiedField.moduleCurl
+#print axioms ZhangUnifiedField.axisMagneticColumn
+#print axioms ZhangUnifiedField.ampere_from_gauss_for_translation
+#print axioms ZhangUnifiedField.magnetic_gauss_from_longitudinal_faraday
+#print axioms ZhangUnifiedField.movingElectricCoordinate_bound
+#print axioms ZhangUnifiedField.movingElectricCoordinate_locallyIntegrable
+#print axioms ZhangUnifiedField.movingMagneticCoordinates_locallyIntegrable
+#print axioms ZhangUnifiedField.movingElectricCoordinate_integrable_against_test
+#print axioms ZhangUnifiedField.yukawaRadialForce
+#print axioms ZhangUnifiedField.yukawaRadialForce_nonzero
+#print axioms ZhangUnifiedField.nuclear_tangential_differs_from_yukawa
+#print axioms ZhangUnifiedField.screening
+#print axioms ZhangUnifiedField.screenedCoupling
+#print axioms ZhangUnifiedField.nuclearField
+#print axioms ZhangUnifiedField.nuclearField_radial
+#print axioms ZhangUnifiedField.nuclearField_radial_eq_yukawa
+#print axioms ZhangUnifiedField.nuclearField_attractive
+#print axioms ZhangUnifiedField.screenedCoupling_decay
+#print axioms ZhangUnifiedField.ansatz_depends_on_velocity
+#print axioms ZhangUnifiedField.nuclearField_flux
+#print axioms ZhangUnifiedField.sphereParam
+#print axioms ZhangUnifiedField.cofactorVector
+#print axioms ZhangUnifiedField.sphere_cross
+#print axioms ZhangUnifiedField.ellipsoid_cross
+#print axioms ZhangUnifiedField.area_scaling
+#print axioms ZhangUnifiedField.areaFactor
+#print axioms ZhangUnifiedField.ellipsoidUnitNormal
+#print axioms ZhangUnifiedField.flux_integrand_eq
+#print axioms ZhangUnifiedField.flux_as_surface_integral
+#print axioms ZhangUnifiedField.moving_charge_surface_flux
+#print axioms ZhangUnifiedField.ellipsoidSurfaceMeasure
+#print axioms ZhangUnifiedField.integral_ellipsoidSurfaceMeasure
+#print axioms ZhangUnifiedField.momentum_does_not_fix_electric_source
+#print axioms ZhangUnifiedField.no_electric_predictor_from_momentum_data
+#print axioms ZhangUnifiedField.geometricMass
+#print axioms ZhangUnifiedField.coulombField
+#print axioms ZhangUnifiedField.CountedSource
+#print axioms ZhangUnifiedField.CountedSource.strength
+#print axioms ZhangUnifiedField.CountedSource.geometricMass_eq_strength
+#print axioms ZhangUnifiedField.inverse_square_flux
+#print axioms ZhangUnifiedField.gravity_flux_common_kernel
+#print axioms ZhangUnifiedField.coulomb_flux_common_kernel
+#print axioms ZhangUnifiedField.CountedSource.strength_div_eq_coupling_div
+#print axioms ZhangUnifiedField.CountedSource.charge_mass_ratio_universal
+#print axioms ZhangUnifiedField.CountedSource.ratio_variation_needs_sector_data
+#print axioms ZhangUnifiedField.SignedSource.scalar_cannot_separate
+#print axioms ZhangUnifiedField.SignedSource
+#print axioms ZhangUnifiedField.SignedSource.mass
+#print axioms ZhangUnifiedField.SignedSource.charge
+#print axioms ZhangUnifiedField.SignedSource.ofMassCharge
+#print axioms ZhangUnifiedField.SignedSource.realizes_any_pair
+#print axioms ZhangUnifiedField.SignedSource.realizes_any_ratio
+#print axioms ZhangUnifiedField.SignedSource.no_ratio_constraint
+#print axioms ZhangUnifiedField.SignedSource.counts_roundtrip
+#print axioms ZhangUnifiedField.signed_source_flux
+#print axioms ZhangUnifiedField.sectorStrength
+#print axioms ZhangUnifiedField.angularDensity
+#print axioms ZhangUnifiedField.gravity_is_sectorStrength
+#print axioms ZhangUnifiedField.uniform_density_strength
+#print axioms ZhangUnifiedField.mass_is_sectorStrength
+#print axioms ZhangUnifiedField.charge_is_sectorStrength
+#print axioms ZhangUnifiedField.screenedDensity
+#print axioms ZhangUnifiedField.nuclearStrength
+#print axioms ZhangUnifiedField.nuclearStrength_eq_screenedCoupling
+#print axioms ZhangUnifiedField.screenedDensity_zero
+#print axioms ZhangUnifiedField.nuclearStrength_flux
+
+#check @ZhangUnifiedField.Qsq
+#check @ZhangUnifiedField.contDiff_Qsq
+#check @ZhangUnifiedField.contDiffOn_Qsq
+#check @ZhangUnifiedField.fieldComponent
+#check @ZhangUnifiedField.continuousOn_fieldComponent
+#check @ZhangUnifiedField.contDiffOn_fieldComponent
+#check @ZhangUnifiedField.Qsq_vec3Coords
+#check @ZhangUnifiedField.fieldComponent_vec3Coords
+#print axioms ZhangUnifiedField.contDiffOn_fieldComponent
+#print axioms ZhangUnifiedField.continuousOn_fieldComponent
+#print axioms ZhangUnifiedField.fieldComponent_vec3Coords
+#check @ZhangUnifiedField.fieldCoords
+#check @ZhangUnifiedField.contDiffOn_fieldCoords
+#check @ZhangUnifiedField.continuousOn_fieldCoords
+#check @ZhangUnifiedField.hasFDerivAt_fieldCoords
+#print axioms ZhangUnifiedField.contDiffOn_fieldCoords
+#print axioms ZhangUnifiedField.continuousOn_fieldCoords
+#print axioms ZhangUnifiedField.hasFDerivAt_fieldCoords
+#check @ZhangUnifiedField.shiftC
+#check @ZhangUnifiedField.fieldCoords_shift
+#print axioms ZhangUnifiedField.fieldCoords_shift

@@ -1,0 +1,21 @@
+name: build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with Lean
+        uses: leanprover/lean-action@v1
+        with:
+          build: true
+      - name: Axiom audit
+        run: |
+          lake env lean ChecklistAudit.lean > audit.log 2>&1
+          cat audit.log
+          if grep -q "sorryAx" audit.log; then echo "sorryAx found"; exit 1; fi
