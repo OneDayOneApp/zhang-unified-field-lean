@@ -358,4 +358,6 @@ import FieldSmooth
 #print axioms ZhangUnifiedField.boxBump_contDiff
 #check @ZhangUnifiedField.continuous_Qsq_ofFin
 #check @ZhangUnifiedField.exists_cthickening_Qsq_pos
+#check @ZhangUnifiedField.exists_grid_parameters
+#print axioms ZhangUnifiedField.exists_grid_parameters
 #print axioms ZhangUnifiedField.exists_cthickening_Qsq_pos

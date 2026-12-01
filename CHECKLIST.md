@@ -59,6 +59,7 @@
 | (c) 三维乘积单位分解 | [x] | `gridPsi3`、`gridPsi3_contDiff`、`sum_gridPsi3_eq_one` |
 | (c) 盒子光滑 bump | [x] | `boxBump`、`boxBump_contDiff`、`boxBump_eq_one/eq_zero/pos` |
 | (c) 紧集到奇点的正距离 | [x] | `exists_cthickening_Qsq_pos` |
+| (c) 网格参数（步长、层数、单元直径） | [x] | `exists_grid_parameters` |
 | (c) 有限覆盖 + 归一化单位分解 | [ ] | 待做（F3 剩余） |
 | (c) 逐块求和 | [ ] | 待做（F4） |
 | (c) 边界极限 → δ 源 | [ ] | 待做 |
@@ -87,8 +88,8 @@
 | 已勾选 | 25 |
 | 未决 | 1（P2-13：(a)(b)(d) 全部完成，仅剩包围电荷的 δ 源，受限于 Mathlib 缺分布拉普拉斯） |
 | 登记模块 | 39 |
-| 定理 | 202 |
-| 登记代码行 | 3752 |
+| 定理 | 203 |
+| 登记代码行 | 3855 |
 
 ## 复核方式
 
