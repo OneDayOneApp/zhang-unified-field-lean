@@ -365,4 +365,7 @@ import FieldSmooth
 #check @ZhangUnifiedField.continuousOn_fieldFin_region
 #check @ZhangUnifiedField.continuous_deriv_mul_field
 #check @ZhangUnifiedField.integrable_deriv_mul_field
+#check @ZhangUnifiedField.gridPsi3_eq_prod
+#check @ZhangUnifiedField.mem_Icc_cell_iff
+#check @ZhangUnifiedField.gridPsi3_ne_zero_coords
 #print axioms ZhangUnifiedField.integrable_deriv_mul_field

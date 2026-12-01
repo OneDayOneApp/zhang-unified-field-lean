@@ -93,3 +93,80 @@ theorem integrable_deriv_mul_field (β k : ℝ) (f : (Fin 3 → ℝ) → ℝ)
   exact hcont.integrable_of_hasCompactSupport hsupp
 
 end ZhangUnifiedField
+
+namespace ZhangUnifiedField
+
+open MeasureTheory Metric Filter
+
+/-- 三个自然数组成的三元坐标。 -/
+def nat3 (k0 k1 k2 : ℕ) : Fin 3 → ℕ := ![k0, k1, k2]
+
+@[simp] theorem nat3_zero (k0 k1 k2 : ℕ) : nat3 k0 k1 k2 0 = k0 := rfl
+@[simp] theorem nat3_one (k0 k1 k2 : ℕ) : nat3 k0 k1 k2 1 = k1 := rfl
+@[simp] theorem nat3_two (k0 k1 k2 : ℕ) : nat3 k0 k1 k2 2 = k2 := rfl
+
+/-- 网格单元的坐标表示与乘积帽一致。 -/
+theorem gridPsi3_eq_prod (a : Fin 3 → ℝ) (h : ℝ) (k0 k1 k2 : ℕ) (x : Fin 3 → ℝ) :
+    gridPsi3 a h k0 k1 k2 x = ∏ i : Fin 3, hat (nat3 k0 k1 k2 i : ℤ) ((x i - a i) / h) := by
+  unfold gridPsi3
+  rw [Fin.prod_univ_three]
+  simp [nat3]
+
+end ZhangUnifiedField
+
+namespace ZhangUnifiedField
+
+open MeasureTheory Metric Filter
+
+/-- 单元盒的端点与缩放坐标一致。 -/
+theorem mem_Icc_cell_iff {a : Fin 3 → ℝ} {h : ℝ} (hh : 0 < h) (k0 k1 k2 : ℕ) (y : Fin 3 → ℝ) :
+    y ∈ Set.Icc (fun i => a i + (nat3 k0 k1 k2 i) * h)
+        (fun i => a i + ((nat3 k0 k1 k2 i) + 2) * h)
+      ↔ ∀ i, (nat3 k0 k1 k2 i : ℝ) ≤ (y i - a i) / h ∧
+          (y i - a i) / h ≤ (nat3 k0 k1 k2 i : ℝ) + 2 := by
+  rw [Set.mem_Icc]
+  constructor
+  · intro h i
+    have h1 := h.1 i
+    have h2 := h.2 i
+    constructor
+    · rw [le_div_iff₀ hh]; linarith
+    · rw [div_le_iff₀ hh]; linarith
+  · intro h
+    constructor
+    · intro i
+      have := (h i).1
+      rw [le_div_iff₀ hh] at this
+      linarith
+    · intro i
+      have := (h i).2
+      rw [div_le_iff₀ hh] at this
+      linarith
+
+end ZhangUnifiedField
+
+namespace ZhangUnifiedField
+
+open MeasureTheory Metric Filter
+
+/-- 乘积帽非零 ⇒ 每个坐标都在开单元内。 -/
+theorem gridPsi3_ne_zero_coords {a : Fin 3 → ℝ} {h : ℝ} {k0 k1 k2 : ℕ} {x : Fin 3 → ℝ}
+    (hne : gridPsi3 a h k0 k1 k2 x ≠ 0) (i : Fin 3) :
+    (nat3 k0 k1 k2 i : ℝ) < (x i - a i) / h ∧ (x i - a i) / h < (nat3 k0 k1 k2 i : ℝ) + 2 := by
+  rw [gridPsi3_eq_prod] at hne
+  have hfac : hat (nat3 k0 k1 k2 i : ℤ) ((x i - a i) / h) ≠ 0 := by
+    intro hz
+    exact hne (Finset.prod_eq_zero (Finset.mem_univ i) hz)
+  constructor
+  · by_contra hle
+    push_neg at hle
+    exact hfac (hat_eq_zero_of_le hle)
+  · by_contra hle
+    push_neg at hle
+    exact hfac (hat_eq_zero_of_ge hle)
+
+end ZhangUnifiedField
+
+namespace ZhangUnifiedField
+
+open MeasureTheory Metric Filter
