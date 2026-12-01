@@ -57,9 +57,9 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 
 | 指标 | 数值 |
 | --- | --- |
-| 已登记模块 | 37 |
-| 已登记代码行 | 3614 |
-| 定理 | 195 |
+| 已登记模块 | 38 |
+| 已登记代码行 | 3709 |
+| 定理 | 200 |
 | 定义/结构 | 104 |
 | 清单已勾选 | 25 |
 | 清单未决 | 1 |
@@ -105,6 +105,7 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 | `BoxShell` | 2 | 盒壳的阶梯分解（六砖块覆盖），切壳的地基 |
 | `Cutoff` | 4 | 一维光滑帽与网格单位分解（弱形式推广的入口） |
 | `GridPartition` | 9 | 三维乘积单位分解：支撑、光滑性、求和为 1 |
+| `Bump` | 5 | 盒子上的光滑 bump（F3 的零件） |
 
 ---
 
@@ -330,7 +331,7 @@ lake env lean ChecklistAudit.lean   # 期望：0 错误，无 sorryAx
 
 CI 在每次 push 时自动执行上述两步（`.github/workflows/build.yml`）。
 
-清单逐条索引见 [CHECKLIST.md](CHECKLIST.md)：每一条都列出对应的 Lean 声明、文件与前提，并由 `ChecklistAudit.lean` 对其中全部 173 个声明做 `#check` 与 `#print axioms`。
+清单逐条索引见 [CHECKLIST.md](CHECKLIST.md)：每一条都列出对应的 Lean 声明、文件与前提，并由 `ChecklistAudit.lean` 对其中全部 178 个声明做 `#check` 与 `#print axioms`。
 
 依赖结构（谁支撑谁、哪些分支还没接上）见 [DEPENDENCY.md](DEPENDENCY.md)：底部是原文公设与转写选择，顶部是三条判据；中间按“概念树 → 模块分层 → 定理级实测链”三种颗粒度展开。
 
