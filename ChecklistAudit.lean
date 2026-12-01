@@ -35,6 +35,7 @@ import BoxShell
 import Cutoff
 import GridPartition
 import Bump
+import FieldCover
 import FieldSmooth
 
 /-! 逐条核验：CHECKLIST.md 中列出的每个声明都必须存在，且公理足迹干净。 -/
@@ -355,3 +356,6 @@ import FieldSmooth
 #check @ZhangUnifiedField.boxBump_eq_zero
 #check @ZhangUnifiedField.boxBump_pos
 #print axioms ZhangUnifiedField.boxBump_contDiff
+#check @ZhangUnifiedField.continuous_Qsq_ofFin
+#check @ZhangUnifiedField.exists_cthickening_Qsq_pos
+#print axioms ZhangUnifiedField.exists_cthickening_Qsq_pos

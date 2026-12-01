@@ -58,7 +58,8 @@
 | (c) 一维光滑帽 | [x] | `Cutoff.hat`、`hat_nonneg`、`sum_hat_range` |
 | (c) 三维乘积单位分解 | [x] | `gridPsi3`、`gridPsi3_contDiff`、`sum_gridPsi3_eq_one` |
 | (c) 盒子光滑 bump | [x] | `boxBump`、`boxBump_contDiff`、`boxBump_eq_one/eq_zero/pos` |
-| (c) 有限覆盖 + 归一化单位分解 | [ ] | 待做（F3） |
+| (c) 紧集到奇点的正距离 | [x] | `exists_cthickening_Qsq_pos` |
+| (c) 有限覆盖 + 归一化单位分解 | [ ] | 待做（F3 剩余） |
 | (c) 逐块求和 | [ ] | 待做（F4） |
 | (c) 边界极限 → δ 源 | [ ] | 待做 |
 | (d) 实例化 `MaxwellSourceReduction`（无源） | [x] | `moduleDivergence_fieldDerivCols`、`ampere_maxwell_off_charge`（电荷之外 `curl B = ∂ₜE`） |
@@ -85,9 +86,9 @@
 | --- | --- |
 | 已勾选 | 25 |
 | 未决 | 1（P2-13：(a)(b)(d) 全部完成，仅剩包围电荷的 δ 源，受限于 Mathlib 缺分布拉普拉斯） |
-| 登记模块 | 38 |
-| 定理 | 200 |
-| 登记代码行 | 3709 |
+| 登记模块 | 39 |
+| 定理 | 202 |
+| 登记代码行 | 3752 |
 
 ## 复核方式
 
