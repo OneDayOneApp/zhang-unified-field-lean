@@ -4,7 +4,7 @@
 
 Based on the [7th revised edition](https://zhangxiangqian.me/files/统一场论（中理排版新）.pdf) (in Chinese), transcribed and checked line by line in Lean 4 + Mathlib.
 
-This file is the **single canonical document**: scope and method, current status, formula-by-formula verification, the six substantive conclusions, the three-sector merge, the item-by-item checklist, and how to reproduce everything. The per-item index (Lean declaration, file, and hypotheses for each claim) is in [CHECKLIST.md](CHECKLIST.md) (in Chinese).
+This file is the **single canonical document**: scope and method, current status, formula-by-formula verification, the six substantive conclusions, the three-sector merge, the item-by-item checklist, and how to reproduce everything. The per-item index (Lean declaration, file, and hypotheses for each claim) is in [CHECKLIST.md](CHECKLIST.md) (in Chinese). The bottom-up dependency map (postulates to verdict, tree-shaped) is in [DEPENDENCY.md](DEPENDENCY.md) (in Chinese).
 
 Contents: 0 One-line conclusion · 1 Scope and method · 2 Status · 3 Formula-by-formula verification · 4 Six substantive conclusions · 5 Three-sector merge · 6 Item-by-item checklist · 7 One open item · 8 What this document does not claim · 9 Three criteria · 10 Reproducing and continuing.
 

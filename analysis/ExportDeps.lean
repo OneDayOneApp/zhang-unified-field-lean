@@ -46,6 +46,7 @@ import FieldWeak
 import MaxwellVacuum
 import BoxShell
 import Cutoff
+import GridPartition
 
 open Lean Elab Command
 
@@ -59,7 +60,7 @@ def projectModules : NameSet :=
      `MovingChargeIntegrability, `CommonSourceLaw, `SectorSource, `NuclearCoupling,
      `NuclearSource, `SectorMerge, `StreamlineFamily, `EllipsoidArea, `EllipsoidFlux,
      `SurfaceMeasure, `BoxFlux, `FieldSmooth, `FieldTrace, `FieldCoords, `FieldBox,
-     `FieldWeak, `MaxwellVacuum, `BoxShell, `Cutoff]
+     `FieldWeak, `MaxwellVacuum, `BoxShell, `Cutoff, `GridPartition]
 
 def kindOf (c : ConstantInfo) : String :=
   if c.isTheorem then "thm"

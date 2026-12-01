@@ -8,7 +8,7 @@
 
 目录：0 一句话结论 · 1 范围与方法 · 2 现状 · 3 原文公式核算 · 4 六条实质性结论 · 5 三扇区合流 · 6 逐条清单 · 7 未决一项 · 8 本文档不主张什么 · 9 三条判据 · 10 复现与继续 · 11 结语。
 
-P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。
+P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图（自下而上、树形，从公设到总判定）见 [DEPENDENCY.md](DEPENDENCY.md)。
 
 ---
 
@@ -331,6 +331,8 @@ lake env lean ChecklistAudit.lean   # 期望：0 错误，无 sorryAx
 CI 在每次 push 时自动执行上述两步（`.github/workflows/build.yml`）。
 
 清单逐条索引见 [CHECKLIST.md](CHECKLIST.md)：每一条都列出对应的 Lean 声明、文件与前提，并由 `ChecklistAudit.lean` 对其中全部 173 个声明做 `#check` 与 `#print axioms`。
+
+依赖结构（谁支撑谁、哪些分支还没接上）见 [DEPENDENCY.md](DEPENDENCY.md)：底部是原文公设与转写选择，顶部是三条判据；中间按“概念树 → 模块分层 → 定理级实测链”三种颗粒度展开。
 
 结题报告视频（4 分 01 秒，离线神经语音中文旁白）：[video/unified-field-lean-report.mp4](video/unified-field-lean-report.mp4)。
 
