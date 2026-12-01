@@ -57,9 +57,9 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 
 | 指标 | 数值 |
 | --- | --- |
-| 已登记模块 | 40 |
-| 已登记代码行 | 4027 |
-| 定理 | 209 |
+| 已登记模块 | 41 |
+| 已登记代码行 | 4252 |
+| 定理 | 212 |
 | 定义/结构 | 104 |
 | 清单已勾选 | 25 |
 | 清单未决 | 1 |
@@ -108,6 +108,7 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 | `Bump` | 5 | 盒子上的光滑 bump（F3 的零件） |
 | `FieldCover` | 3 | 紧集的正管状邻域 + 网格参数构造 |
 | `FieldCompact` | 6 | 连续性、可积性，以及网格单元的坐标/盒/非零刻画 |
+| `FieldCompact2` | 3 | **弱形式推广到任意紧支撑**：`∫ ∇φ·E = 0` |
 
 ---
 
@@ -250,7 +251,7 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 - [x] 对亚光速移动点电荷，在三维相对空间的 Lebesgue 测度下证明电场分量的逆平方界、电场和磁场的局部可积性，并验证电场分量可与连续紧支撑测试函数配对。见 `MovingChargeIntegrability.lean`。
 - [x] 在正半径的定半径切向运动中，第 9 章候选场的径向分量为零，所选静态吸引 Yukawa 模型的径向力非零。标量转换系数无法消除这一差异。
 - [x] **独立核力源与边界条件**。构造带指数屏蔽的径向源：场为 `-(coupling·e^{-μr}·(1+μr))/r³ · x`。逐条验证：纯径向（叉积为零）、吸引（径向分量为负）、静态（只依赖位置）、短程（每前进一个单位距离，源强度至多乘 `2e^{-μ}`）；径向分量与对照模型 `yukawaRadialForce` 逐点相等，球面通量沿用同一几何核。代价：屏蔽因子 `e^{-μr}` 是一条独立边界条件，不能由均匀角密度推出。见 `NuclearSource.lean`。
-- [ ] 分布形式的电高斯定律与法拉第定律。**几何层、测度层、通量计算、无奇点微分与弱形式均已完成**：面积元 = 余因子向量（`EllipsoidArea.area_scaling`，需 `r ≠ 0`）；通量改写成标准面积分并算得 `q/ε`（`EllipsoidFlux.moving_charge_surface_flux`，需参考球参数化 `‖u p‖² = r²`、参数测度总面积 `μ.real univ = fullAngle·r²`、`s² = 1 − β²`）；面积因子做成真测度并证换元定理（`SurfaceMeasure.integral_ellipsoidSurfaceMeasure`，假设仅 `hu`、`hg`）；散度为零（`FieldTrace.fderiv_trace_fieldCoords`）、远离电荷盒子的零通量（`FieldBox.flux_zero_of_box_away_from_charge`）、电荷之外的弱形式（`FieldWeak.weak_divergence_free_off_charge`）、无源安培–麦克斯韦（`MaxwellVacuum.ampere_maxwell_off_charge`）。**剩余：包围电荷的 δ 源及其 `MaxwellSourceReduction` 实例化**——完整分解、完成度评估与三条候选路线见 [P2-13.md](P2-13.md)。
+- [ ] 分布形式的电高斯定律与法拉第定律。**几何层、测度层、通量计算、无奇点微分与弱形式均已完成**：面积元 = 余因子向量（`EllipsoidArea.area_scaling`，需 `r ≠ 0`）；通量改写成标准面积分并算得 `q/ε`（`EllipsoidFlux.moving_charge_surface_flux`，需参考球参数化 `‖u p‖² = r²`、参数测度总面积 `μ.real univ = fullAngle·r²`、`s² = 1 − β²`）；面积因子做成真测度并证换元定理（`SurfaceMeasure.integral_ellipsoidSurfaceMeasure`，假设仅 `hu`、`hg`）；散度为零（`FieldTrace.fderiv_trace_fieldCoords`）、远离电荷盒子的零通量（`FieldBox.flux_zero_of_box_away_from_charge`）、电荷之外的弱形式（`FieldWeak.weak_divergence_free_off_charge`）、无源安培–麦克斯韦（`MaxwellVacuum.ampere_maxwell_off_charge`）。**弱形式已推广到任意紧支撑**（`FieldCompact2.weak_divergence_free_off_charge_compact`）：电荷之外 `div E` 作为分布支撑在原点。**剩余：定系数 `q/ε` 与 δ 源实例化**——路线分析见 [G2.md](G2.md)（经核验，该步可行：用线性换元把各向异性核归约到库仑核，再用极坐标 + 微积分基本定理）。
 
 ### P3 · 共同假设及其局限（8/8）
 
@@ -333,7 +334,7 @@ lake env lean ChecklistAudit.lean   # 期望：0 错误，无 sorryAx
 
 CI 在每次 push 时自动执行上述两步（`.github/workflows/build.yml`）。
 
-清单逐条索引见 [CHECKLIST.md](CHECKLIST.md)：每一条都列出对应的 Lean 声明、文件与前提，并由 `ChecklistAudit.lean` 对其中全部 187 个声明做 `#check` 与 `#print axioms`。
+清单逐条索引见 [CHECKLIST.md](CHECKLIST.md)：每一条都列出对应的 Lean 声明、文件与前提，并由 `ChecklistAudit.lean` 对其中全部 190 个声明做 `#check` 与 `#print axioms`。
 
 依赖结构（谁支撑谁、哪些分支还没接上）见 [DEPENDENCY.md](DEPENDENCY.md)：底部是原文公设与转写选择，顶部是三条判据；中间按“概念树 → 模块分层 → 定理级实测链”三种颗粒度展开。
 

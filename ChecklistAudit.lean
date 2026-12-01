@@ -36,7 +36,7 @@ import Cutoff
 import GridPartition
 import Bump
 import FieldCover
-import FieldCompact
+import FieldCompact2
 import FieldSmooth
 
 /-! 逐条核验：CHECKLIST.md 中列出的每个声明都必须存在，且公理足迹干净。 -/
@@ -369,3 +369,8 @@ import FieldSmooth
 #check @ZhangUnifiedField.mem_Icc_cell_iff
 #check @ZhangUnifiedField.gridPsi3_ne_zero_coords
 #print axioms ZhangUnifiedField.integrable_deriv_mul_field
+
+#check @ZhangUnifiedField.sum_prod3
+#check @ZhangUnifiedField.gridPsi3_eq_zero_of_coord_le
+#check @ZhangUnifiedField.weak_divergence_free_off_charge_compact
+#print axioms ZhangUnifiedField.weak_divergence_free_off_charge_compact
