@@ -1,5 +1,5 @@
 name = "zhang_unified_field"
-defaultTargets = ["UnifiedField", "Vec3Calculus", "HelixCalculus", "MomentumCalculus", "GravityCalculus", "LorentzReal", "FieldChecks", "MovingFieldCalculus", "NuclearFieldChecks", "SolidAngleMeasure", "PointChargeSource", "InertialForceChecks", "HelixSourceChecks", "NuclearComparison", "CommonSourceChecks", "MovingChargeFlux", "MaxwellSourceReduction", "MovingChargeIntegrability", "CommonSourceLaw", "SectorSource", "NuclearCoupling", "NuclearSource", "SectorMerge", "StreamlineFamily", "EllipsoidArea", "EllipsoidFlux", "SurfaceMeasure", "BoxFlux", "FieldSmooth"]
+defaultTargets = ["UnifiedField", "Vec3Calculus", "HelixCalculus", "MomentumCalculus", "GravityCalculus", "LorentzReal", "FieldChecks", "MovingFieldCalculus", "NuclearFieldChecks", "SolidAngleMeasure", "PointChargeSource", "InertialForceChecks", "HelixSourceChecks", "NuclearComparison", "CommonSourceChecks", "MovingChargeFlux", "MaxwellSourceReduction", "MovingChargeIntegrability", "CommonSourceLaw", "SectorSource", "NuclearCoupling", "NuclearSource", "SectorMerge", "StreamlineFamily", "EllipsoidArea", "EllipsoidFlux", "SurfaceMeasure", "BoxFlux", "FieldSmooth", "FieldTrace", "FieldCoords", "FieldBox", "FieldWeak", "MaxwellVacuum", "BoxShell"]
 
 [[require]]
 name = "mathlib"
@@ -92,3 +92,21 @@ name = "BoxFlux"
 
 [[lean_lib]]
 name = "FieldSmooth"
+
+[[lean_lib]]
+name = "FieldTrace"
+
+[[lean_lib]]
+name = "FieldCoords"
+
+[[lean_lib]]
+name = "FieldBox"
+
+[[lean_lib]]
+name = "FieldWeak"
+
+[[lean_lib]]
+name = "MaxwellVacuum"
+
+[[lean_lib]]
+name = "BoxShell"

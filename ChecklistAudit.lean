@@ -26,6 +26,12 @@ import EllipsoidArea
 import EllipsoidFlux
 import SurfaceMeasure
 import BoxFlux
+import FieldTrace
+import FieldCoords
+import FieldBox
+import FieldWeak
+import MaxwellVacuum
+import BoxShell
 import FieldSmooth
 
 /-! 逐条核验：CHECKLIST.md 中列出的每个声明都必须存在，且公理足迹干净。 -/
@@ -284,3 +290,48 @@ import FieldSmooth
 #check @ZhangUnifiedField.shiftC
 #check @ZhangUnifiedField.fieldCoords_shift
 #print axioms ZhangUnifiedField.fieldCoords_shift
+#check @ZhangUnifiedField.ellipsoidSq_coordsVec3
+#check @ZhangUnifiedField.shiftC_zero
+#check @ZhangUnifiedField.hasDerivAt_shiftC
+#check @ZhangUnifiedField.deriv_fderiv_x
+#check @ZhangUnifiedField.deriv_explicit_x
+#check @ZhangUnifiedField.fderiv_trace_fieldCoords
+#print axioms ZhangUnifiedField.fderiv_trace_fieldCoords
+#print axioms ZhangUnifiedField.deriv_explicit_x
+#check @ZhangUnifiedField.toFin
+#check @ZhangUnifiedField.ofFin
+#check @ZhangUnifiedField.ofFin_toFin
+#check @ZhangUnifiedField.toFin_ofFin
+#check @ZhangUnifiedField.fieldFin
+#check @ZhangUnifiedField.fieldFin_apply
+#check @ZhangUnifiedField.fieldFin_toFin
+#print axioms ZhangUnifiedField.fieldFin_apply
+#print axioms ZhangUnifiedField.fieldFin_toFin
+#check @ZhangUnifiedField.toFinL
+#check @ZhangUnifiedField.ofFinL
+#check @ZhangUnifiedField.fieldFin_eq_comp
+#check @ZhangUnifiedField.hasFDerivAt_fieldFin
+#check @ZhangUnifiedField.fderiv_trace_fieldFin
+#check @ZhangUnifiedField.continuousOn_fieldFin
+#check @ZhangUnifiedField.flux_zero_of_box_away_from_charge
+#print axioms ZhangUnifiedField.fderiv_trace_fieldFin
+#print axioms ZhangUnifiedField.flux_zero_of_box_away_from_charge
+#check @ZhangUnifiedField.fderiv_smul_field
+#check @ZhangUnifiedField.div_smul_field
+#check @ZhangUnifiedField.mem_Icc_of_mem_pi_Ioo
+#check @ZhangUnifiedField.weak_divergence_free_off_charge
+#print axioms ZhangUnifiedField.div_smul_field
+#print axioms ZhangUnifiedField.weak_divergence_free_off_charge
+#check @ZhangUnifiedField.fieldRegion
+#check @ZhangUnifiedField.derivColFun
+#check @ZhangUnifiedField.fieldDerivCols
+#check @ZhangUnifiedField.moduleDivergence_fieldDerivCols
+#check @ZhangUnifiedField.ampere_maxwell_off_charge
+#print axioms ZhangUnifiedField.moduleDivergence_fieldDerivCols
+#print axioms ZhangUnifiedField.ampere_maxwell_off_charge
+#check @ZhangUnifiedField.outerBox
+#check @ZhangUnifiedField.innerBox
+#check @ZhangUnifiedField.brick1
+#check @ZhangUnifiedField.shell_subset
+#check @ZhangUnifiedField.inner_subset_outer
+#print axioms ZhangUnifiedField.shell_subset

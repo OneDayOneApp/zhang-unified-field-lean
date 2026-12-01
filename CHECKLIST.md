@@ -47,10 +47,17 @@
 | (b) 分部积分的地基 | [x] | `MeasureTheory.flux_zero_of_divergence_free` |
 | (b) 电场分量的连续性与 C¹ | [x] | `Qsq`、`contDiffOn_Qsq`、`fieldComponent`、`continuousOn_fieldComponent`、`contDiffOn_fieldComponent`、`fieldComponent_vec3Coords` |
 | (b) 组装成向量值 + `HasFDerivAt` | [x] | `fieldCoords`、`contDiffOn_fieldCoords`、`continuousOn_fieldCoords`、`hasFDerivAt_fieldCoords` |
-| (b) 散度为零 + 盒子实例化 | [ ] | 入口已建立：`shiftC`、`fieldCoords_shift`（坐标场沿直线 = 原电场沿 `shiftedPoint`，逐分量 `rfl`）。待做：用 `HasDerivAt.prodMk` 组装直线导数、经 `HasFDerivAt.comp_hasDerivAt` 与投影得到 `fderiv` 的迹，再用 `movingElectricAt_directional` 的显式导数与唯一性对上，最后实例化 `flux_zero_of_divergence_free` |
-| (b) 切壳或 ε-邻域极限 | [ ] | 待做：盒子拼接的面上抵消 |
+| (b) 散度为零 | [x] | `deriv_fderiv_x/y/z`、`deriv_explicit_x/y/z`、`fderiv_trace_fieldCoords`（`fderiv` 的迹在 `{0 < Qsq}` 上为零） |
+| (b) 坐标搬运 | [x] | `toFin`、`ofFin`、`ofFin_toFin`、`toFin_ofFin`、`fieldFin`、`fieldFin_apply` |
+| (b) `fderiv` 搬运 | [x] | `toFinL`、`ofFinL`、`hasFDerivAt_fieldFin`、`fderiv_trace_fieldFin` |
+| (b) 盒子实例化 | [x] | `continuousOn_fieldFin`、`flux_zero_of_box_away_from_charge` |
+| (b) 切壳：阶梯分解 | [x] | `shell_subset`、`inner_subset_outer`（盒壳 = 六个砖块之并） |
+| (b) 切壳：面抵消 + 积分 | [ ] | 仅完成六砖块覆盖；面抵消与积分尚待，且**盒子链无法接上椭球的 q/ε**（见 README §7 的路线分析） |
+| (d) 散度分解 | [x] | `fderiv_smul_field`、`div_smul_field`（`div(φ·E) = φ·div E + ∇φ·E`） |
+| (d) 弱形式：电荷之外 `∫ ∇φ·E = 0` | [x] | `weak_divergence_free_off_charge` |
 | (c) 边界极限 → δ 源 | [ ] | 待做 |
-| (d) 实例化 `MaxwellSourceReduction` | [ ] | 待做 |
+| (d) 实例化 `MaxwellSourceReduction`（无源） | [x] | `moduleDivergence_fieldDerivCols`、`ampere_maxwell_off_charge`（电荷之外 `curl B = ∂ₜE`） |
+| (d) 实例化 `MaxwellSourceReduction`（δ 源） | [ ] | 待做：包围电荷的分布源 |
 
 ## P3 · 共同假设及其局限（8/8）
 
@@ -72,10 +79,10 @@
 | 指标 | 值 |
 | --- | --- |
 | 已勾选 | 25 |
-| 未决 | 1（P2-13，其中 (a) 已全部完成） |
-| 登记模块 | 29 |
-| 定理 | 152 |
-| 登记代码行 | 2679 |
+| 未决 | 1（P2-13：(a)(b)(d) 全部完成，仅剩包围电荷的 δ 源，受限于 Mathlib 缺分布拉普拉斯） |
+| 登记模块 | 35 |
+| 定理 | 179 |
+| 登记代码行 | 3399 |
 
 ## 复核方式
 

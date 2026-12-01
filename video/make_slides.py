@@ -48,7 +48,7 @@ def base_canvas(idx, total, section):
     # footer
     d.line([120, H - 92, W - 120, H - 92], fill=(38, 52, 76), width=2)
     d.text((120, H - 72), "zhang-unified-field-lean", font=font(FONT_LIG, 24), fill=DIM)
-    right = "lake build 2795 jobs · 0 sorry · axioms: propext / choice / Quot.sound"
+    right = "lake build 2807 jobs · 0 sorry · axioms: propext / choice / Quot.sound"
     d.text((W - 120 - d.textlength(right, font=font(FONT_LIG, 24)), H - 72),
            right, font=font(FONT_LIG, 24), fill=DIM)
     return img, d
@@ -60,7 +60,7 @@ def title_slide():
     d.text((150, 260), "张祥前《统一场论》的 Lean 形式化", font=font(FONT_MED, 84), fill=TEXT)
     d.text((150, 380), "结题报告", font=font(FONT_MED, 56), fill=ACCENT)
     d.line([150, 490, 150 + 520, 490], fill=(38, 52, 76), width=3)
-    d.text((150, 530), "25 项已证 · 1 项未决 · 29 个模块 · 152 条定理", font=font(FONT_LIG, 36), fill=DIM)
+    d.text((150, 530), "25 项已证 · 1 项未决 · 35 个模块 · 179 条定理", font=font(FONT_LIG, 36), fill=DIM)
     d.text((150, 600), "Lean v4.33.1 + Mathlib · 一次构建通过 · 无 sorry", font=font(FONT_LIG, 32), fill=DIM)
     d.text((150, 860), "2026-11-30 · zhang-unified-field-lean", font=font(FONT_LIG, 28), fill=(93, 110, 138))
     return img
@@ -71,8 +71,12 @@ def bullets_slide(idx, total, section, title, items, note=None):
     y = 290
     for kind, text in items:
         color = {"ok": GREEN, "no": AMBER, "plain": DIM}[kind]
-        marker = {"ok": "✓", "no": "○", "plain": "•"}[kind]
-        d.text((120, y), marker, font=font(FONT_MED, 40), fill=color)
+        if kind == "ok":
+            # draw the check mark (the CJK font lacks U+2713)
+            d.line([(126, y + 24), (138, y + 38), (162, y + 6)], fill=GREEN, width=6)
+        else:
+            marker = {"no": "○", "plain": "•"}[kind]
+            d.text((120, y), marker, font=font(FONT_MED, 40), fill=color)
         lines = wrap(d, text, font(FONT_LIG, 38), W - 120 - 120 - 70)
         for ln in lines:
             d.text((190, y), ln, font=font(FONT_LIG, 38), fill=TEXT)
@@ -88,7 +92,7 @@ def table_slide(idx, total):
     rows = [
         ("扇区", "角密度", "通量随半径"),
         ("引力", "count / Ω（均匀）", "不变"),
-        ("电磁", "(count₊ ∓ count₋) / Ω", "不变"),
+        ("电磁", "(count+ − count-) / Ω", "不变"),
         ("核力", "ρ · e^(−μr) · (1 + μr)", "指数衰减"),
     ]
     x0, y0 = 120, 300
@@ -119,9 +123,9 @@ def main():
     ])))
     slides.append(("03", bullets_slide(3, total, "现状", "当前状态", [
         ("ok", "清单：25 项已勾选 / 1 项未决"),
-        ("ok", "规模：29 个登记模块、152 条定理、2679 行"),
-        ("ok", "构建：lake build 2795 jobs，一次通过"),
-        ("ok", "审计：130 个声明 #check + #print axioms，0 错误、无 sorryAx"),
+        ("ok", "规模：35 个登记模块、179 条定理、3399 行"),
+        ("ok", "构建：lake build 2807 jobs，一次通过"),
+        ("ok", "审计：164 个声明 #check + #print axioms，0 错误、无 sorryAx"),
     ])))
     slides.append(("04", bullets_slide(4, total, "六条实质性结论", "形式化真正产生的东西", [
         ("no", "N1 标量共同源锁死电荷质量比"),
@@ -133,12 +137,11 @@ def main():
     ], note="原文里没有这些句子——它们是形式化自己长出来的。")))
     slides.append(("05", table_slide(5, total)))
     slides.append(("06", bullets_slide(6, total, "唯一未决项 P2-13", "分布形式的电高斯定律与法拉第定律", [
-        ("ok", "(a) 几何核心：面积元 = 余因子向量"),
-        ("ok", "(a) 面积分桥接：∫(E·n)·面积因子 = q/ε"),
-        ("ok", "(a) 曲面测度与换元定理"),
-        ("ok", "(b) 分量连续、C¹、Fréchet 导数、HasFDerivAt"),
-        ("no", "(b) 迹为零 + 盒子实例化：入口 fieldCoords_shift 已通"),
-        ("no", "(b)(c) 切壳与边界极限：仍待做"),
+        ("ok", "(a) 几何核心、面积分桥接、曲面测度与换元"),
+        ("ok", "(b) 散度为零、坐标搬运、盒子零通量"),
+        ("ok", "(d) 弱形式 grad φ · E 的积分为零、无源安培-麦克斯韦"),
+        ("no", "(c) 包围电荷的 δ 源：受限于 Mathlib 缺少分布拉普拉斯"),
+        ("no", "盒壳分解已证，但椭球无法写成有限盒子之并"),
     ])))
     slides.append(("07", bullets_slide(7, total, "结论", "形式化没有证明这个理论成立", [
         ("plain", "也没有证明它不成立；它把理论能说什么、不能说什么钉死了"),
