@@ -32,6 +32,7 @@ import FieldBox
 import FieldWeak
 import MaxwellVacuum
 import BoxShell
+import Cutoff
 import FieldSmooth
 
 /-! 逐条核验：CHECKLIST.md 中列出的每个声明都必须存在，且公理足迹干净。 -/
@@ -335,3 +336,8 @@ import FieldSmooth
 #check @ZhangUnifiedField.shell_subset
 #check @ZhangUnifiedField.inner_subset_outer
 #print axioms ZhangUnifiedField.shell_subset
+#check @ZhangUnifiedField.hat
+#check @ZhangUnifiedField.hat_nonneg
+#check @ZhangUnifiedField.hat_eq_zero_of_le
+#check @ZhangUnifiedField.sum_hat_range
+#print axioms ZhangUnifiedField.sum_hat_range

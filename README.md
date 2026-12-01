@@ -55,10 +55,10 @@
 
 | 指标 | 数值 |
 | --- | --- |
-| 已登记模块 | 35 |
-| 已登记代码行 | 3399 |
-| 定理 | 179 |
-| 定义/结构 | 103 |
+| 已登记模块 | 36 |
+| 已登记代码行 | 3459 |
+| 定理 | 183 |
+| 定义/结构 | 104 |
 | 清单已勾选 | 25 |
 | 清单未决 | 1 |
 
@@ -101,6 +101,7 @@
 | `FieldWeak` | 4 | 散度分解与弱形式：`∫ ∇φ·E = 0`（电荷之外的盒子） |
 | `MaxwellVacuum` | 2 | 实例化 `MaxwellSourceReduction`：电荷之外 `curl B = ∂ₜE` |
 | `BoxShell` | 2 | 盒壳的阶梯分解（六砖块覆盖），切壳的地基 |
+| `Cutoff` | 4 | 一维光滑帽与网格单位分解（弱形式推广的入口） |
 
 ---
 
@@ -326,7 +327,7 @@ lake env lean ChecklistAudit.lean   # 期望：0 错误，无 sorryAx
 
 CI 在每次 push 时自动执行上述两步（`.github/workflows/build.yml`）。
 
-清单逐条索引见 [CHECKLIST.md](CHECKLIST.md)：每一条都列出对应的 Lean 声明、文件与前提，并由 `ChecklistAudit.lean` 对其中全部 164 个声明做 `#check` 与 `#print axioms`。
+清单逐条索引见 [CHECKLIST.md](CHECKLIST.md)：每一条都列出对应的 Lean 声明、文件与前提，并由 `ChecklistAudit.lean` 对其中全部 168 个声明做 `#check` 与 `#print axioms`。
 
 结题报告视频（4 分 01 秒，离线神经语音中文旁白）：[video/unified-field-lean-report.mp4](video/unified-field-lean-report.mp4)。
 
