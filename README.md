@@ -8,6 +8,8 @@
 
 目录：0 一句话结论 · 1 范围与方法 · 2 现状 · 3 原文公式核算 · 4 六条实质性结论 · 5 三扇区合流 · 6 逐条清单 · 7 未决一项 · 8 本文档不主张什么 · 9 三条判据 · 10 复现与继续 · 11 结语。
 
+P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。
+
 ---
 
 ## 0. 一句话结论
@@ -55,9 +57,9 @@
 
 | 指标 | 数值 |
 | --- | --- |
-| 已登记模块 | 36 |
-| 已登记代码行 | 3459 |
-| 定理 | 183 |
+| 已登记模块 | 37 |
+| 已登记代码行 | 3614 |
+| 定理 | 195 |
 | 定义/结构 | 104 |
 | 清单已勾选 | 25 |
 | 清单未决 | 1 |
@@ -102,6 +104,7 @@
 | `MaxwellVacuum` | 2 | 实例化 `MaxwellSourceReduction`：电荷之外 `curl B = ∂ₜE` |
 | `BoxShell` | 2 | 盒壳的阶梯分解（六砖块覆盖），切壳的地基 |
 | `Cutoff` | 4 | 一维光滑帽与网格单位分解（弱形式推广的入口） |
+| `GridPartition` | 9 | 三维乘积单位分解：支撑、光滑性、求和为 1 |
 
 ---
 
@@ -244,7 +247,7 @@
 - [x] 对亚光速移动点电荷，在三维相对空间的 Lebesgue 测度下证明电场分量的逆平方界、电场和磁场的局部可积性，并验证电场分量可与连续紧支撑测试函数配对。见 `MovingChargeIntegrability.lean`。
 - [x] 在正半径的定半径切向运动中，第 9 章候选场的径向分量为零，所选静态吸引 Yukawa 模型的径向力非零。标量转换系数无法消除这一差异。
 - [x] **独立核力源与边界条件**。构造带指数屏蔽的径向源：场为 `-(coupling·e^{-μr}·(1+μr))/r³ · x`。逐条验证：纯径向（叉积为零）、吸引（径向分量为负）、静态（只依赖位置）、短程（每前进一个单位距离，源强度至多乘 `2e^{-μ}`）；径向分量与对照模型 `yukawaRadialForce` 逐点相等，球面通量沿用同一几何核。代价：屏蔽因子 `e^{-μr}` 是一条独立边界条件，不能由均匀角密度推出。见 `NuclearSource.lean`。
-- [ ] 分布形式的电高斯定律与法拉第定律。**几何核心、面积分桥接、曲面测度与换元定理已完成**：参数化面积元在 `diag(s,1,1)` 下变为 `r·sinθ` 倍的余因子向量（`EllipsoidArea.lean`）；通量积分改写成标准面积分 `∫ (E·n)·面积因子 dμ = q/ε`（`EllipsoidFlux.lean`）；`SurfaceMeasure.lean` 把面积因子做成坐标三元组上的真测度（`withDensity + map`，参数映射与面积因子的可测性由连续性得到），并证明换元定理 `∫_曲面 g dσ = ∫_参考球 g(Φu)·面积因子 dμ`，只剩“参数化坐标可测、被积函数可测”两条自然假设。剩余：挖去奇点后的分部积分、边界极限，以及把 `MaxwellSourceReduction` 的化简实例化到这些分布导数。
+- [ ] 分布形式的电高斯定律与法拉第定律。**几何层、测度层、通量计算、无奇点微分与弱形式均已完成**：面积元 = 余因子向量（`EllipsoidArea.area_scaling`，需 `r ≠ 0`）；通量改写成标准面积分并算得 `q/ε`（`EllipsoidFlux.moving_charge_surface_flux`，需参考球参数化 `‖u p‖² = r²`、参数测度总面积 `μ.real univ = fullAngle·r²`、`s² = 1 − β²`）；面积因子做成真测度并证换元定理（`SurfaceMeasure.integral_ellipsoidSurfaceMeasure`，假设仅 `hu`、`hg`）；散度为零（`FieldTrace.fderiv_trace_fieldCoords`）、远离电荷盒子的零通量（`FieldBox.flux_zero_of_box_away_from_charge`）、电荷之外的弱形式（`FieldWeak.weak_divergence_free_off_charge`）、无源安培–麦克斯韦（`MaxwellVacuum.ampere_maxwell_off_charge`）。**剩余：包围电荷的 δ 源及其 `MaxwellSourceReduction` 实例化**——完整分解、完成度评估与三条候选路线见 [P2-13.md](P2-13.md)。
 
 ### P3 · 共同假设及其局限（8/8）
 
@@ -327,7 +330,7 @@ lake env lean ChecklistAudit.lean   # 期望：0 错误，无 sorryAx
 
 CI 在每次 push 时自动执行上述两步（`.github/workflows/build.yml`）。
 
-清单逐条索引见 [CHECKLIST.md](CHECKLIST.md)：每一条都列出对应的 Lean 声明、文件与前提，并由 `ChecklistAudit.lean` 对其中全部 168 个声明做 `#check` 与 `#print axioms`。
+清单逐条索引见 [CHECKLIST.md](CHECKLIST.md)：每一条都列出对应的 Lean 声明、文件与前提，并由 `ChecklistAudit.lean` 对其中全部 173 个声明做 `#check` 与 `#print axioms`。
 
 结题报告视频（4 分 01 秒，离线神经语音中文旁白）：[video/unified-field-lean-report.mp4](video/unified-field-lean-report.mp4)。
 

@@ -1,5 +1,5 @@
 name = "zhang_unified_field"
-defaultTargets = ["UnifiedField", "Vec3Calculus", "HelixCalculus", "MomentumCalculus", "GravityCalculus", "LorentzReal", "FieldChecks", "MovingFieldCalculus", "NuclearFieldChecks", "SolidAngleMeasure", "PointChargeSource", "InertialForceChecks", "HelixSourceChecks", "NuclearComparison", "CommonSourceChecks", "MovingChargeFlux", "MaxwellSourceReduction", "MovingChargeIntegrability", "CommonSourceLaw", "SectorSource", "NuclearCoupling", "NuclearSource", "SectorMerge", "StreamlineFamily", "EllipsoidArea", "EllipsoidFlux", "SurfaceMeasure", "BoxFlux", "FieldSmooth", "FieldTrace", "FieldCoords", "FieldBox", "FieldWeak", "MaxwellVacuum", "BoxShell", "Cutoff"]
+defaultTargets = ["UnifiedField", "Vec3Calculus", "HelixCalculus", "MomentumCalculus", "GravityCalculus", "LorentzReal", "FieldChecks", "MovingFieldCalculus", "NuclearFieldChecks", "SolidAngleMeasure", "PointChargeSource", "InertialForceChecks", "HelixSourceChecks", "NuclearComparison", "CommonSourceChecks", "MovingChargeFlux", "MaxwellSourceReduction", "MovingChargeIntegrability", "CommonSourceLaw", "SectorSource", "NuclearCoupling", "NuclearSource", "SectorMerge", "StreamlineFamily", "EllipsoidArea", "EllipsoidFlux", "SurfaceMeasure", "BoxFlux", "FieldSmooth", "FieldTrace", "FieldCoords", "FieldBox", "FieldWeak", "MaxwellVacuum", "BoxShell", "Cutoff", "GridPartition"]
 
 [[require]]
 name = "mathlib"
@@ -113,3 +113,6 @@ name = "BoxShell"
 
 [[lean_lib]]
 name = "Cutoff"
+
+[[lean_lib]]
+name = "GridPartition"

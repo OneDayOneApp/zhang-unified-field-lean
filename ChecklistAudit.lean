@@ -33,6 +33,7 @@ import FieldWeak
 import MaxwellVacuum
 import BoxShell
 import Cutoff
+import GridPartition
 import FieldSmooth
 
 /-! 逐条核验：CHECKLIST.md 中列出的每个声明都必须存在，且公理足迹干净。 -/
@@ -341,3 +342,9 @@ import FieldSmooth
 #check @ZhangUnifiedField.hat_eq_zero_of_le
 #check @ZhangUnifiedField.sum_hat_range
 #print axioms ZhangUnifiedField.sum_hat_range
+#check @ZhangUnifiedField.gridPsi3
+#check @ZhangUnifiedField.gridPsi3_contDiff
+#check @ZhangUnifiedField.gridPsi3_nonneg
+#check @ZhangUnifiedField.sum_gridPsi3
+#check @ZhangUnifiedField.sum_gridPsi3_eq_one
+#print axioms ZhangUnifiedField.sum_gridPsi3_eq_one
