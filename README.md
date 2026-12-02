@@ -57,9 +57,9 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 
 | 指标 | 数值 |
 | --- | --- |
-| 已登记模块 | 41 |
-| 已登记代码行 | 4252 |
-| 定理 | 212 |
+| 已登记模块 | 43 |
+| 已登记代码行 | 4613 |
+| 定理 | 230 |
 | 定义/结构 | 104 |
 | 清单已勾选 | 25 |
 | 清单未决 | 1 |
@@ -109,6 +109,8 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 | `FieldCover` | 3 | 紧集的正管状邻域 + 网格参数构造 |
 | `FieldCompact` | 6 | 连续性、可积性，以及网格单元的坐标/盒/非零刻画 |
 | `FieldCompact2` | 3 | **弱形式推广到任意紧支撑**：`∫ ∇φ·E = 0` |
+| `CoulombPrep` | 9 | 极坐标分解、球面面积 `4π`、径向 FTC |
+| `GaussDelta` | 11 | 线性换元 `diag(1,s,s)`、`det = s²`、`Q = ‖Tx‖²`、换元公式 |
 
 ---
 
@@ -340,7 +342,7 @@ lake env lean ChecklistAudit.lean   # 期望：0 错误，无 sorryAx
 
 CI 在每次 push 时自动执行上述两步（`.github/workflows/build.yml`）。
 
-清单逐条索引见 [CHECKLIST.md](CHECKLIST.md)：每一条都列出对应的 Lean 声明、文件与前提，并由 `ChecklistAudit.lean` 对其中全部 190 个声明做 `#check` 与 `#print axioms`。
+清单逐条索引见 [CHECKLIST.md](CHECKLIST.md)：每一条都列出对应的 Lean 声明、文件与前提，并由 `ChecklistAudit.lean` 对其中全部 197 个声明做 `#check` 与 `#print axioms`。
 
 依赖结构（谁支撑谁、哪些分支还没接上）见 [DEPENDENCY.md](DEPENDENCY.md)：底部是原文公设与转写选择，顶部是三条判据；中间按“概念树 → 模块分层 → 定理级实测链”三种颗粒度展开。
 

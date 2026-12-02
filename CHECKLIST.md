@@ -64,7 +64,9 @@
 | (c) 被积函数的连续与可积 | [x] | `continuous_deriv_mul_field`、`integrable_deriv_mul_field` |
 | (c) 单元坐标刻画（Icc ↔ 缩放坐标、非零 ⇒ 开单元） | [x] | `mem_Icc_cell_iff`、`gridPsi3_ne_zero_coords` |
 | (c) 逐块求和 | [x] | `weak_divergence_free_off_charge_compact`（任意紧支撑的弱形式） |
-| (c) 定系数 `q/ε` | [ ] | 路线见 `G2.md`（极坐标 + 线性换元，可行） |
+| (c) 定系数：极坐标与球面面积基础件 | [x] | `CoulombPrep`（`polar_decomposition`、`toSphere=4π`、`radial_ftc`） |
+| (c) 定系数：线性换元与 `Q = ‖Tx‖²` | [x] | `GaussDelta`（`Tmap`、`Tmap_det`、`Qsq_eq_sum_sq`、`fieldFin_eq_sqrt_sum`） |
+| (c) 定系数主定理 | [ ] | 需在 `EuclideanSpace ℝ (Fin 3)` 上完成（见 `G2.md` 的更新） |
 | (c) 边界极限 → δ 源 | [ ] | 待做 |
 | (d) 实例化 `MaxwellSourceReduction`（无源） | [x] | `moduleDivergence_fieldDerivCols`、`ampere_maxwell_off_charge`（电荷之外 `curl B = ∂ₜE`） |
 | (d) 实例化 `MaxwellSourceReduction`（δ 源） | [ ] | 待做：包围电荷的分布源 |
@@ -90,9 +92,9 @@
 | --- | --- |
 | 已勾选 | 25 |
 | 未决 | 1（P2-13：(a)(b)(d) 全部完成，仅剩包围电荷的 δ 源，受限于 Mathlib 缺分布拉普拉斯） |
-| 登记模块 | 41 |
-| 定理 | 212 |
-| 登记代码行 | 4252 |
+| 登记模块 | 43 |
+| 定理 | 230 |
+| 登记代码行 | 4613 |
 
 ## 复核方式
 

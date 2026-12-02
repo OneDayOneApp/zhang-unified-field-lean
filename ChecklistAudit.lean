@@ -37,6 +37,8 @@ import GridPartition
 import Bump
 import FieldCover
 import FieldCompact2
+import CoulombPrep
+import GaussDelta
 import FieldSmooth
 
 /-! 逐条核验：CHECKLIST.md 中列出的每个声明都必须存在，且公理足迹干净。 -/
@@ -374,3 +376,12 @@ import FieldSmooth
 #check @ZhangUnifiedField.gridPsi3_eq_zero_of_coord_le
 #check @ZhangUnifiedField.weak_divergence_free_off_charge_compact
 #print axioms ZhangUnifiedField.weak_divergence_free_off_charge_compact
+#check @ZhangUnifiedField.polar_decomposition
+#check @ZhangUnifiedField.toSphere_real_univ_fin_three
+#check @ZhangUnifiedField.radial_ftc
+#check @ZhangUnifiedField.Tmap
+#check @ZhangUnifiedField.Tmap_det
+#check @ZhangUnifiedField.Qsq_eq_sum_sq
+#check @ZhangUnifiedField.fieldFin_eq_sqrt_sum
+#print axioms ZhangUnifiedField.toSphere_real_univ_fin_three
+#print axioms ZhangUnifiedField.radial_ftc
