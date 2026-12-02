@@ -6,7 +6,7 @@
 
 本文件是**唯一的总文档**：范围与方法、现状、原文公式核算、六条实质性结论、三扇区合流、逐条清单与复现方式都在这里。逐条可核验索引（每条对应的 Lean 声明、文件与前提）见 [CHECKLIST.md](CHECKLIST.md)。
 
-目录：0 一句话结论 · 1 范围与方法 · 2 现状 · 3 原文公式核算 · 4 六条实质性结论 · 5 三扇区合流 · 6 逐条清单 · 7 未决一项 · 8 本文档不主张什么 · 9 三条判据 · 10 复现与继续 · 11 结语。
+目录：0 一句话结论 · 1 范围与方法 · 2 现状 · 3 原文公式核算 · 4 六条实质性结论 · 5 三扇区合流 · 6 逐条清单 · 7 已完成的 P2-13 · 8 本文档不主张什么 · 9 三条判据 · 10 复现与继续 · 11 结语。
 
 P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图（自下而上、树形，从公设到总判定）见 [DEPENDENCY.md](DEPENDENCY.md)。
 
@@ -57,12 +57,12 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 
 | 指标 | 数值 |
 | --- | --- |
-| 已登记模块 | 43 |
-| 已登记代码行 | 4613 |
-| 定理 | 230 |
-| 定义/结构 | 104 |
-| 清单已勾选 | 25 |
-| 清单未决 | 1 |
+| 已登记模块 | 47 |
+| 已登记代码行 | 5576 |
+| 定理 | 291 |
+| 定义/结构 | 125 |
+| 清单已勾选 | 26 |
+| 清单未决 | 0 |
 
 ### 2.2 模块清单
 
@@ -111,6 +111,10 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 | `FieldCompact2` | 3 | **弱形式推广到任意紧支撑**：`∫ ∇φ·E = 0` |
 | `CoulombPrep` | 9 | 极坐标分解、球面面积 `4π`、径向 FTC |
 | `GaussDelta` | 11 | 线性换元 `diag(1,s,s)`、`det = s²`、`Q = ‖Tx‖²`、换元公式 |
+| `CoulombEuclid` | 18 | `EuclideanSpace` 上的各向同性库仑系数 `∫∇ψ·(y/‖y‖³) = −4πψ(0)` |
+| `EuclidTransport` | 11 | `Fin 3 → ℝ` 与 `EuclideanSpace` 之间的测度保持传输 |
+| `GaussCoefficient` | 22 | **定系数主定理**：`∫∇φ·E = −(4πk/(1−β²))φ(0)` |
+| `MaxwellSource` | 10 | δ 源实例化：`curl B = ∂ₜE + β(q/ε)δ₀` |
 
 ---
 
@@ -253,7 +257,7 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 - [x] 对亚光速移动点电荷，在三维相对空间的 Lebesgue 测度下证明电场分量的逆平方界、电场和磁场的局部可积性，并验证电场分量可与连续紧支撑测试函数配对。见 `MovingChargeIntegrability.lean`。
 - [x] 在正半径的定半径切向运动中，第 9 章候选场的径向分量为零，所选静态吸引 Yukawa 模型的径向力非零。标量转换系数无法消除这一差异。
 - [x] **独立核力源与边界条件**。构造带指数屏蔽的径向源：场为 `-(coupling·e^{-μr}·(1+μr))/r³ · x`。逐条验证：纯径向（叉积为零）、吸引（径向分量为负）、静态（只依赖位置）、短程（每前进一个单位距离，源强度至多乘 `2e^{-μ}`）；径向分量与对照模型 `yukawaRadialForce` 逐点相等，球面通量沿用同一几何核。代价：屏蔽因子 `e^{-μr}` 是一条独立边界条件，不能由均匀角密度推出。见 `NuclearSource.lean`。
-- [ ] 分布形式的电高斯定律与法拉第定律。**几何层、测度层、通量计算、无奇点微分与弱形式均已完成**：面积元 = 余因子向量（`EllipsoidArea.area_scaling`，需 `r ≠ 0`）；通量改写成标准面积分并算得 `q/ε`（`EllipsoidFlux.moving_charge_surface_flux`，需参考球参数化 `‖u p‖² = r²`、参数测度总面积 `μ.real univ = fullAngle·r²`、`s² = 1 − β²`）；面积因子做成真测度并证换元定理（`SurfaceMeasure.integral_ellipsoidSurfaceMeasure`，假设仅 `hu`、`hg`）；散度为零（`FieldTrace.fderiv_trace_fieldCoords`）、远离电荷盒子的零通量（`FieldBox.flux_zero_of_box_away_from_charge`）、电荷之外的弱形式（`FieldWeak.weak_divergence_free_off_charge`）、无源安培–麦克斯韦（`MaxwellVacuum.ampere_maxwell_off_charge`）。**弱形式已推广到任意紧支撑**（`FieldCompact2.weak_divergence_free_off_charge_compact`）：电荷之外 `div E` 作为分布支撑在原点。**剩余：定系数 `q/ε` 与 δ 源实例化**——路线分析见 [G2.md](G2.md)（经核验，该步可行：用线性换元把各向异性核归约到库仑核，再用极坐标 + 微积分基本定理）。
+- [x] 分布形式的电高斯定律与法拉第定律。**全部完成**：面积元 = 余因子向量（`EllipsoidArea.area_scaling`）；椭球通量 `q/ε`（`EllipsoidFlux.moving_charge_surface_flux`）；曲面测度与换元（`SurfaceMeasure.integral_ellipsoidSurfaceMeasure`）；散度为零（`FieldTrace.fderiv_trace_fieldCoords`）；远离电荷的盒子零通量（`FieldBox.flux_zero_of_box_away_from_charge`）；弱形式推广到任意紧支撑（`FieldCompact2.weak_divergence_free_off_charge_compact`，即 `div E` 支撑在原点）；**定系数**（`GaussCoefficient.grad_dot_field_integral`：用线性换元 `diag(1,s,s)` 把各向异性核精确归约到库仑核，在 `EuclideanSpace` 上用极坐标 + 微积分基本定理算出 `∫∇φ·E = −(4πk/(1−β²))φ(0)`，取 `k = q(1−β²)/(4πε)` 得 `−(q/ε)φ(0)`，即 `div E = (q/ε)δ₀`）；**δ 源实例化**（`MaxwellSource.ampere_maxwell_delta_source`：取分布模 `M = 𝓓'(ℝ³)`、`ρ = (q/ε)δ₀`，得到 `curl B = ∂ₜE + β(q/ε)δ₀`）。详见 [P2-13.md](P2-13.md)。
 
 ### P3 · 共同假设及其局限（8/8）
 
@@ -268,9 +272,7 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 
 ---
 
-## 7. 未决一项
-
-### P2-13 · 分布形式的电高斯定律与法拉第定律
+## 7. 已完成的 P2-13 · 分布形式的电高斯定律与法拉第定律
 
 目标：证明 `div E = (q/ε)·δ₀` 的分布形式——等价地，对任意检验函数 `∫ ∇φ·E = −(q/ε)·φ(0)`——
 并由此实例化 `MaxwellSourceReduction`，得到法拉第–安培关系。
@@ -288,24 +290,30 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 | (d) 散度分解 `div(φE) = φ·div E + ∇φ·E` | ✅ | `FieldWeak.div_smul_field` |
 | (d) 电荷之外的弱形式 `∫ ∇φ·E = 0` | ✅ | `FieldWeak.weak_divergence_free_off_charge` |
 | (d) 无源安培–麦克斯韦 | ✅ | `MaxwellVacuum.ampere_maxwell_off_charge` |
-| (c) 盒壳六砖块覆盖 | ✅ | `BoxShell.shell_subset` |
-| (b′) 弱形式推广到任意紧支撑（避开奇点） | ✅ | `FieldCompact2.weak_divergence_free_off_charge_compact` |
-| (c) `div E` 支撑在原点（G1） | ✅ | 由上一行直接得到 |
-| (c) 定系数与 δ 源实例化（G2 / G3） | ⬜ | 路线已核验可行，约 400–700 行，见 [G2.md](G2.md) |
+| (c) 紧集的正管状邻域 + 网格参数 | ✅ | `FieldCover.exists_cthickening_Qsq_pos`、`exists_grid_parameters` |
+| (c) 三维乘积单位分解 | ✅ | `GridPartition.sum_gridPsi3_eq_one` |
+| (c) 被积函数的连续与可积 | ✅ | `FieldCompact.integrable_deriv_mul_field` |
+| (c) 弱形式推广到任意紧支撑 | ✅ | `FieldCompact2.weak_divergence_free_off_charge_compact` |
+| (c) 极坐标分解 / 球面面积 4π / 径向 FTC | ✅ | `CoulombPrep` |
+| (c) 线性换元与 `Q = ‖Tx‖²` | ✅ | `GaussDelta`（`Tmap`、`Tmap_det`、`fieldFin_eq_sqrt_sum`） |
+| (c) 各向同性库仑系数 | ✅ | `CoulombEuclid.coulomb_laplacian_euclid` |
+| (c) `Fin 3 → ℝ` ↔ `EuclideanSpace` 传输 | ✅ | `EuclidTransport.integral_fin_to_euclid` |
+| (c) **定系数主定理** | ✅ | `GaussCoefficient.grad_dot_field_integral` |
+| (d) **δ 源实例化** | ✅ | `MaxwellSource.ampere_maxwell_delta_source` |
 
-**为什么这一格曾经没做，现在又能做。** 它等价于库仑场的分布散度 `div (x/|x|³) = 4π·δ₀`。
-早先的判断是：Mathlib 既没有这个结果，也没有“带洞区域的散度定理”，因此受限于基础库。
-[G2.md](G2.md) 逐条实测后推翻了这个判断：
+**关键一步（定系数）的路线**：取 `s = √(1−β²)`、`T = diag(1,s,s)`（`det T = s²`），
+则 `Q(x) = ‖T x‖²`、`E(x) = k x/‖Tx‖³`。令 `u = T x`，则
 
-- Mathlib **有**极坐标测度搬移（`MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd`）
-  与单位球面面积（`4π`），所以“极坐标 + 一元微积分基本定理”这条路是通的；
-- 各向异性核可经线性换元 `T = diag(1, s, s)` 精确归约到库仑核（`E = T⁻¹∘E₀∘T`），
-  不需要球面 Stokes，也不需要带洞散度定理；
-- 被排除的是另外三条：带洞区域的散度定理（Mathlib 没有）、盒通量闭式（外层化为椭圆积分）、
-  盒壳拼接（椭球写不成有限个盒子之并）。
+```
+∫ ∇φ·E dx = (1/s²) ∫ ∇(φ∘T⁻¹)(u)·(k u/‖u‖³) du = −(4πk/s²)·φ(0)
+```
 
-于是这一项从“受限于基础库”降级为**工程**：预计 400–700 行；关键的三条预备引理
-（极坐标分解、球面面积、径向 FTC）已在 G2.md §5 给出并逐一编译通过。
+其中最后一步是各向同性库仑核：用极坐标分解、径向的微积分基本定理与球面面积 `4π` 算出。
+取 `k = q(1−β²)/(4πε)` 即得 `−(q/ε)φ(0)`，也就是 `div E = (q/ε)δ₀`。
+
+**分布层**：取 `M = 𝓓'(ℝ³)`（Mathlib 的 `Distribution` 本身是连续线性泛函，自带模结构），
+`ρ = (q/ε)δ₀`，则 `MaxwellSourceReduction.ampere_from_gauss_for_translation` 给出
+`curl B = ∂ₜE + β(q/ε)δ₀`。
 
 ---
 
@@ -325,7 +333,7 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 | 判据 | 现状 |
 | --- | --- |
 | 1. 是否有自洽的共同源？ | **有**，但需要扇区结构与屏蔽边界条件（N5），且不减少自由参数（N6） |
-| 2. 是否能推出各场方程？ | **部分**：通量形式可以（同一几何核）；分布形式未完成（P2-13） |
+| 2. 是否能推出各场方程？ | **是**：通量形式与分布形式都已完成（P2-13 已闭环） |
 | 3. 是否有与标准理论可区分的预言？ | **没有**。已证内容与标准电动力学、引力同构；`no_ratio_constraint` 说明连 `(m, q)` 之间都没有约束 |
 
 第 3 条是“存在”作为物理理论的关键。要改变它，只能在现有公理之外增加新内容——而任何新内容都会立刻被追问“凭什么”，这正是形式化无法代替的部分。
@@ -342,7 +350,7 @@ lake env lean ChecklistAudit.lean   # 期望：0 错误，无 sorryAx
 
 CI 在每次 push 时自动执行上述两步（`.github/workflows/build.yml`）。
 
-清单逐条索引见 [CHECKLIST.md](CHECKLIST.md)：每一条都列出对应的 Lean 声明、文件与前提，并由 `ChecklistAudit.lean` 对其中全部 197 个声明做 `#check` 与 `#print axioms`。
+清单逐条索引见 [CHECKLIST.md](CHECKLIST.md)：每一条都列出对应的 Lean 声明、文件与前提，并由 `ChecklistAudit.lean` 对其中全部 202 个声明做 `#check` 与 `#print axioms`。
 
 依赖结构（谁支撑谁、哪些分支还没接上）见 [DEPENDENCY.md](DEPENDENCY.md)：底部是原文公设与转写选择，顶部是三条判据；中间按“概念树 → 模块分层 → 定理级实测链”三种颗粒度展开。
 

@@ -39,6 +39,10 @@ import FieldCover
 import FieldCompact2
 import CoulombPrep
 import GaussDelta
+import CoulombEuclid
+import EuclidTransport
+import GaussCoefficient
+import MaxwellSource
 import FieldSmooth
 
 /-! 逐条核验：CHECKLIST.md 中列出的每个声明都必须存在，且公理足迹干净。 -/
@@ -385,3 +389,11 @@ import FieldSmooth
 #check @ZhangUnifiedField.fieldFin_eq_sqrt_sum
 #print axioms ZhangUnifiedField.toSphere_real_univ_fin_three
 #print axioms ZhangUnifiedField.radial_ftc
+#check @ZhangUnifiedField.coulomb_laplacian_euclid
+#check @EuclidTransport.integral_fin_to_euclid
+#check @EuclidTransport.fderiv_comp_toLp
+#check @ZhangUnifiedField.grad_dot_field_integral
+#check @ZhangUnifiedField.ampere_maxwell_delta_source
+#print axioms ZhangUnifiedField.coulomb_laplacian_euclid
+#print axioms ZhangUnifiedField.grad_dot_field_integral
+#print axioms ZhangUnifiedField.ampere_maxwell_delta_source

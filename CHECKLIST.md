@@ -35,7 +35,7 @@
 | P2-10 | 逆平方界、局部可积、配对 | [x] | `movingElectricCoordinate_bound`、`movingElectricCoordinate_locallyIntegrable`、`movingMagneticCoordinates_locallyIntegrable`、`movingElectricCoordinate_integrable_against_test` | `MovingChargeIntegrability` | `s > 0`，`s² = 1 − β²`（亚光速） |
 | P2-11 | 定半径切向场对比 Yukawa | [x] | `yukawaRadialForce`、`yukawaRadialForce_nonzero`、`nuclear_tangential_differs_from_yukawa` | `NuclearComparison` | 耦合、半径、质量为正；标量转换系数 |
 | P2-12 | 独立核力源与边界条件 | [x] | `screening`、`screenedCoupling`、`nuclearField`、`nuclearField_radial`、`nuclearField_radial_eq_yukawa`、`nuclearField_attractive`、`screenedCoupling_decay`、`ansatz_depends_on_velocity`、`nuclearField_flux` | `NuclearSource` | 屏蔽因子为独立边界条件 |
-| P2-13 | 分布形式的电高斯定律与法拉第定律 | [ ] | 见 [P2-13.md](P2-13.md) 的 21 项分解 | `EllipsoidArea`、`EllipsoidFlux`、`SurfaceMeasure`、`FieldTrace`、`FieldBox`、`FieldWeak`、`MaxwellVacuum`、`Cutoff` | 16/21 完成；剩奇异层 |
+| P2-13 | 分布形式的电高斯定律与法拉第定律 | [x] | 见 [P2-13.md](P2-13.md) 的 21 项分解 | `EllipsoidArea`、`EllipsoidFlux`、`SurfaceMeasure`、`FieldTrace`、`FieldBox`、`FieldWeak`、`FieldCompact2`、`GaussCoefficient`、`MaxwellSource` | 21/21 完成 |
 
 ### P2-13 的四步分解
 
@@ -66,7 +66,8 @@
 | (c) 逐块求和 | [x] | `weak_divergence_free_off_charge_compact`（任意紧支撑的弱形式） |
 | (c) 定系数：极坐标与球面面积基础件 | [x] | `CoulombPrep`（`polar_decomposition`、`toSphere=4π`、`radial_ftc`） |
 | (c) 定系数：线性换元与 `Q = ‖Tx‖²` | [x] | `GaussDelta`（`Tmap`、`Tmap_det`、`Qsq_eq_sum_sq`、`fieldFin_eq_sqrt_sum`） |
-| (c) 定系数主定理 | [ ] | 需在 `EuclideanSpace ℝ (Fin 3)` 上完成（见 `G2.md` 的更新） |
+| (c) 定系数主定理 | [x] | `GaussCoefficient.grad_dot_field_integral` |
+| (c) δ 源实例化 | [x] | `MaxwellSource.ampere_maxwell_delta_source` |
 | (c) 边界极限 → δ 源 | [ ] | 待做 |
 | (d) 实例化 `MaxwellSourceReduction`（无源） | [x] | `moduleDivergence_fieldDerivCols`、`ampere_maxwell_off_charge`（电荷之外 `curl B = ∂ₜE`） |
 | (d) 实例化 `MaxwellSourceReduction`（δ 源） | [ ] | 待做：包围电荷的分布源 |
@@ -90,11 +91,11 @@
 
 | 指标 | 值 |
 | --- | --- |
-| 已勾选 | 25 |
-| 未决 | 1（P2-13：(a)(b)(d) 全部完成，仅剩包围电荷的 δ 源，受限于 Mathlib 缺分布拉普拉斯） |
-| 登记模块 | 43 |
-| 定理 | 230 |
-| 登记代码行 | 4613 |
+| 已勾选 | 26 |
+| 未决 | 0 |
+| 登记模块 | 47 |
+| 定理 | 291 |
+| 登记代码行 | 5576 |
 
 ## 复核方式
 

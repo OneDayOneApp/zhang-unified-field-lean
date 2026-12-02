@@ -1,5 +1,5 @@
 name = "zhang_unified_field"
-defaultTargets = ["UnifiedField", "Vec3Calculus", "HelixCalculus", "MomentumCalculus", "GravityCalculus", "LorentzReal", "FieldChecks", "MovingFieldCalculus", "NuclearFieldChecks", "SolidAngleMeasure", "PointChargeSource", "InertialForceChecks", "HelixSourceChecks", "NuclearComparison", "CommonSourceChecks", "MovingChargeFlux", "MaxwellSourceReduction", "MovingChargeIntegrability", "CommonSourceLaw", "SectorSource", "NuclearCoupling", "NuclearSource", "SectorMerge", "StreamlineFamily", "EllipsoidArea", "EllipsoidFlux", "SurfaceMeasure", "BoxFlux", "FieldSmooth", "FieldTrace", "FieldCoords", "FieldBox", "FieldWeak", "MaxwellVacuum", "BoxShell", "Cutoff", "GridPartition", "Bump", "FieldCover", "FieldCompact", "FieldCompact2", "CoulombPrep", "GaussDelta"]
+defaultTargets = ["UnifiedField", "Vec3Calculus", "HelixCalculus", "MomentumCalculus", "GravityCalculus", "LorentzReal", "FieldChecks", "MovingFieldCalculus", "NuclearFieldChecks", "SolidAngleMeasure", "PointChargeSource", "InertialForceChecks", "HelixSourceChecks", "NuclearComparison", "CommonSourceChecks", "MovingChargeFlux", "MaxwellSourceReduction", "MovingChargeIntegrability", "CommonSourceLaw", "SectorSource", "NuclearCoupling", "NuclearSource", "SectorMerge", "StreamlineFamily", "EllipsoidArea", "EllipsoidFlux", "SurfaceMeasure", "BoxFlux", "FieldSmooth", "FieldTrace", "FieldCoords", "FieldBox", "FieldWeak", "MaxwellVacuum", "BoxShell", "Cutoff", "GridPartition", "Bump", "FieldCover", "FieldCompact", "FieldCompact2", "CoulombPrep", "GaussDelta", "CoulombEuclid", "EuclidTransport", "GaussCoefficient", "MaxwellSource"]
 
 [[require]]
 name = "mathlib"
@@ -134,3 +134,15 @@ name = "CoulombPrep"
 
 [[lean_lib]]
 name = "GaussDelta"
+
+[[lean_lib]]
+name = "CoulombEuclid"
+
+[[lean_lib]]
+name = "EuclidTransport"
+
+[[lean_lib]]
+name = "GaussCoefficient"
+
+[[lean_lib]]
+name = "MaxwellSource"
