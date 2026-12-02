@@ -204,7 +204,7 @@ graph BT
 │   └── [C4] 共同通量核：↗ S1 球面测度 + ↗ S2 inverse_square_flux
 │         └─ screenedDensity_zero：μ = 0 时三扇区在代数上完全重合
 │
-├── [D] 分布层（P2-13，16/21，未决）
+├── [D] 分布层（P2-13，21/21，已完成）
 │   ├── [D1] 面积元 = 余因子向量        EllipsoidArea.area_scaling
 │   ├── [D2] 通量桥接 → q/ε            EllipsoidFlux.moving_charge_surface_flux
 │   ├── [D3] 曲面测度 + 换元            SurfaceMeasure.integral_ellipsoidSurfaceMeasure
@@ -364,11 +364,11 @@ EllipsoidArea.area_scaling          面积元 = 余因子向量
   → MaxwellVacuum.ampere_maxwell_off_charge     电荷之外 curl B = ∂ₜE
 ```
 
-断点只有一个，但它是「分布」二字的实质：
+原先的断点已闭合：
 
 ```
-D8 ⬜ div E = (q/ε)·δ₀     ⟺  div(x/|x|³) = 4πδ₀ 或带洞区域的散度定理
-   前提：Mathlib 缺这两件。已排除的三条路见 README §7。
+D8 ✅ div E = (q/ε)·δ₀     经 GaussCoefficient.grad_dot_field_integral
+   （线性换元 diag(1,s,s) 归约到库仑核 + 极坐标 + 径向 FTC；绕开了带洞散度定理）
 ```
 
 前沿（P2-13.md 的 F/G/H 编号，本图把它接在 D8 下面）：
@@ -377,7 +377,7 @@ D8 ⬜ div E = (q/ε)·δ₀     ⟺  div(x/|x|³) = 4πδ₀ 或带洞区域的
 F1 Cutoff.hat（✅）→ F2 GridPartition.gridPsi3（✅）→ F3 FieldCover / FieldCompact（✅）
    → F4 FieldCompact2.weak_divergence_free_off_charge_compact（✅）
    → G1 supp(div E) ⊆ {0}（✅）
-   → G2 定系数 ∫∇φ·E = −(q/ε)φ(0)（路线已核验，见 G2.md）→ G3 δ 源实例化
+   → G2 定系数 ∫∇φ·E = −(q/ε)φ(0)（GaussCoefficient，✅）→ G3 δ 源实例化（MaxwellSource，✅）
 H1 BoxShell 六砖块（✅）→ H2 盒→盒通量不变（面抵消）→ H3 盒↔椭球（已判不可接）
 ```
 
@@ -455,8 +455,8 @@ G2 的实现正在工作区推进（`CoulombPrep.lean`、`GaussDelta.lean`，均
 | `GridPartition` | 下游是 `Bump`／`FieldCover` | F2 已完成并登记：三维乘积单位分解 |
 | `Bump` | 被 `FieldCover` 使用 | F3 零件（已登记） |
 | `FieldCompact2` | 无下游 | F4 终点；G2 的入口 |
-| `CoulombPrep.lean`、`GaussDelta.lean` | 未登记、未导入 | G2 路线的实现，工作区在写 |
-| `PointChargeSource` | 无下游 | P2-7 的狄拉克源弱连续性；尚未接入 P2-13 的 δ 源 |
+| `CoulombPrep`、`GaussDelta`、`CoulombEuclid`、`EuclidTransport`、`GaussCoefficient`、`MaxwellSource` | 均已登记 | G2/G3 的实现，已全部完成 |
+| `PointChargeSource` | 经 `MaxwellSource` 接入 δ 源层 | P2-7 的狄拉克源弱连续性 |
 | `StreamlineFamily` | 无下游 | P2-6 的检查性结果（方向惰性、非均匀权重无共同密度） |
 | `CommonSourceChecks` | 无下游 | N3 的结论性结果，本身即终点 |
 | `ProbeShift.lean` | 未登记、未导入 | 一条 `rfl` 级搬运引理，实验残留 |

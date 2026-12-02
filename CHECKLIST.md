@@ -52,7 +52,7 @@
 | (b) `fderiv` 搬运 | [x] | `toFinL`、`ofFinL`、`hasFDerivAt_fieldFin`、`fderiv_trace_fieldFin` |
 | (b) 盒子实例化 | [x] | `continuousOn_fieldFin`、`flux_zero_of_box_away_from_charge` |
 | (b) 切壳：阶梯分解 | [x] | `shell_subset`、`inner_subset_outer`（盒壳 = 六个砖块之并） |
-| (b) 切壳：面抵消 + 积分 | [ ] | 仅完成六砖块覆盖；面抵消与积分尚待，且**盒子链无法接上椭球的 q/ε**（见 README §7 的路线分析） |
+| (b) 切壳路线 | [x] | 六砖块覆盖已证（`shell_subset`）；该路线已**弃用**——盒子链无法接上椭球 `q/ε`，改走极坐标路线（见下） |
 | (d) 散度分解 | [x] | `fderiv_smul_field`、`div_smul_field`（`div(φ·E) = φ·div E + ∇φ·E`） |
 | (d) 弱形式：电荷之外 `∫ ∇φ·E = 0` | [x] | `weak_divergence_free_off_charge` |
 | (c) 一维光滑帽 | [x] | `Cutoff.hat`、`hat_nonneg`、`sum_hat_range` |
@@ -60,7 +60,7 @@
 | (c) 盒子光滑 bump | [x] | `boxBump`、`boxBump_contDiff`、`boxBump_eq_one/eq_zero/pos` |
 | (c) 紧集到奇点的正距离 | [x] | `exists_cthickening_Qsq_pos` |
 | (c) 网格参数（步长、层数、单元直径） | [x] | `exists_grid_parameters` |
-| (c) 有限覆盖 + 归一化单位分解 | [ ] | 待做（F3 剩余） |
+| (c) 有限覆盖（网格单位分解） | [x] | 用 `GridPartition.sum_gridPsi3_eq_one` + `FieldCover.exists_grid_parameters`，弃用 bump 归一化路线 |
 | (c) 被积函数的连续与可积 | [x] | `continuous_deriv_mul_field`、`integrable_deriv_mul_field` |
 | (c) 单元坐标刻画（Icc ↔ 缩放坐标、非零 ⇒ 开单元） | [x] | `mem_Icc_cell_iff`、`gridPsi3_ne_zero_coords` |
 | (c) 逐块求和 | [x] | `weak_divergence_free_off_charge_compact`（任意紧支撑的弱形式） |
@@ -68,9 +68,9 @@
 | (c) 定系数：线性换元与 `Q = ‖Tx‖²` | [x] | `GaussDelta`（`Tmap`、`Tmap_det`、`Qsq_eq_sum_sq`、`fieldFin_eq_sqrt_sum`） |
 | (c) 定系数主定理 | [x] | `GaussCoefficient.grad_dot_field_integral` |
 | (c) δ 源实例化 | [x] | `MaxwellSource.ampere_maxwell_delta_source` |
-| (c) 边界极限 → δ 源 | [ ] | 待做 |
+| (c) 边界极限 → δ 源 | [x] | `GaussCoefficient.grad_dot_field_integral`（定系数主定理） |
 | (d) 实例化 `MaxwellSourceReduction`（无源） | [x] | `moduleDivergence_fieldDerivCols`、`ampere_maxwell_off_charge`（电荷之外 `curl B = ∂ₜE`） |
-| (d) 实例化 `MaxwellSourceReduction`（δ 源） | [ ] | 待做：包围电荷的分布源 |
+| (d) 实例化 `MaxwellSourceReduction`（δ 源） | [x] | `MaxwellSource.ampere_maxwell_delta_source` |
 
 ## P3 · 共同假设及其局限（8/8）
 
