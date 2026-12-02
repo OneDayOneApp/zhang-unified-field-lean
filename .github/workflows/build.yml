@@ -4,9 +4,11 @@ on:
     branches: [main]
     paths-ignore:
       - '**.md'
+      - 'source/**'
   pull_request:
     paths-ignore:
       - '**.md'
+      - 'source/**'
   workflow_dispatch:
 
 jobs:

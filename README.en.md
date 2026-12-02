@@ -20,7 +20,7 @@ The transcription based on the 7th revised edition is **self-consistent, compile
 
 ### 1.1 Source text
 
-Zhang Xiangqian, *Unified Field Theory*, 7th revised edition (中理排版新). Scope of the transcription: the cover momentum equation, §2.2.1 helical trajectory, Ch. 2 Lorentz transformation, §3.1–3.2 mass and gravitational field, §5.2 the four momentum-derivative terms, Ch. 8 magnetic field, Ch. 9 the "nuclear force field", Ch. 10 uniformly moving charge and the Coulomb field.
+Zhang Xiangqian, *Unified Field Theory*, 7th revised edition (中理排版新). In-repo copy: [source/统一场论第7版.docx](source/统一场论第7版.docx) (copyright belongs to the author; used only for transcription and verification here; removed on request). Scope of the transcription: the cover momentum equation, §2.2.1 helical trajectory, Ch. 2 Lorentz transformation, §3.1–3.2 mass and gravitational field, §5.2 the four momentum-derivative terms, Ch. 8 magnetic field, Ch. 9 the "nuclear force field", Ch. 10 uniformly moving charge and the Coulomb field.
 
 ### 1.2 Toolchain
 
