@@ -47,6 +47,10 @@ import MaxwellVacuum
 import BoxShell
 import Cutoff
 import GridPartition
+import Bump
+import FieldCover
+import FieldCompact
+import FieldCompact2
 
 open Lean Elab Command
 
@@ -60,7 +64,8 @@ def projectModules : NameSet :=
      `MovingChargeIntegrability, `CommonSourceLaw, `SectorSource, `NuclearCoupling,
      `NuclearSource, `SectorMerge, `StreamlineFamily, `EllipsoidArea, `EllipsoidFlux,
      `SurfaceMeasure, `BoxFlux, `FieldSmooth, `FieldTrace, `FieldCoords, `FieldBox,
-     `FieldWeak, `MaxwellVacuum, `BoxShell, `Cutoff, `GridPartition]
+     `FieldWeak, `MaxwellVacuum, `BoxShell, `Cutoff, `GridPartition, `Bump,
+     `FieldCover, `FieldCompact, `FieldCompact2]
 
 def kindOf (c : ConstantInfo) : String :=
   if c.isTheorem then "thm"

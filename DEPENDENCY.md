@@ -1,12 +1,12 @@
 # 依赖地图：从公设到总判定
 
-把当前形式化（37 个登记模块、195 定理）整理成一张**自下而上**的依赖树：
+把当前形式化（41 个登记模块、212 定理）整理成一张**自下而上**的依赖树：
 底部是原文公设、转写选择与 Mathlib 原语，顶部是项目的总判定。
 
-> **快照**：2026-12-01 20:40（Asia/Shanghai）。
-> 范围：`defaultTargets` 里的 37 个模块（含 F2 的 `GridPartition`）。
+> **快照**：2026-12-02 08:50（Asia/Shanghai）。
+> 范围：`defaultTargets` 里的 41 个模块（含 F2–F4 的 `GridPartition`、`Bump`、`FieldCover`、`FieldCompact`、`FieldCompact2`）。
 > 数据：`analysis/deps.tsv` 由 [`analysis/ExportDeps.lean`](analysis/ExportDeps.lean) 从已编译的 olean 直接抽出——
-> 397 个常量，滤掉自动生成的结构件后 **327 个节点、1320 条项目内直接依赖边**，最长链 10 层。
+> 419 个常量，滤掉自动生成的结构件后 **349 个节点、1385 条项目内直接依赖边**，最长链 10 层。
 > 也就是说：下面每一条边都有 Lean 常量级证据，不是凭印象画的。
 
 ---
@@ -213,7 +213,7 @@ graph BT
 │   ├── [D6] 弱形式（电荷之外）          FieldWeak.weak_divergence_free_off_charge
 │   ├── [D7] 无源安培–麦克斯韦           MaxwellVacuum.ampere_maxwell_off_charge
 │   ├── [D8] ⬜ 包围电荷的 δ 源（断点）   缺 div(x/|x|³) = 4πδ₀ 或「带洞区域的散度定理」
-│   └── [D9] 前沿：F1 Cutoff → F2 GridPartition（✅）→ F3 → F4 → G1 → G2 → G3
+│   └── [D9] 前沿：F1 ✅ → F2 ✅ → F3 ✅ → F4 ✅ → G1 ✅ → G2（进行中）→ G3
 │         └─ 并列路线：H1 BoxShell → H2 面抵消 → H3 盒 ↔ 椭球（已判接不上 q/ε）
 │
 └── [E] 三条判据（由 A–D 汇总）
@@ -351,7 +351,7 @@ N6 修复的代价
 
 ### 3.5 D · 分布层与前沿（对应 P2-13.md）
 
-已完成的链（全部只接通到「电荷之外」）：
+已完成的链（无奇点部分；最后一步 F4 把「盒子」推广到「任意避开奇点的紧支撑」）：
 
 ```
 EllipsoidArea.area_scaling          面积元 = 余因子向量
@@ -374,15 +374,16 @@ D8 ⬜ div E = (q/ε)·δ₀     ⟺  div(x/|x|³) = 4πδ₀ 或带洞区域的
 前沿（P2-13.md 的 F/G/H 编号，本图把它接在 D8 下面）：
 
 ```
-F1 Cutoff.hat（✅）→ F2 GridPartition.gridPsi3（✅，已登记）
-   → F3 有限网格覆盖紧支撑 → F4 任意紧支撑、避开电荷的弱形式
-   → G1 supp(div E) ⊆ {0} → G2 定系数 ∫∇φ·E = (q/ε)φ(0) → G3 δ 源实例化
+F1 Cutoff.hat（✅）→ F2 GridPartition.gridPsi3（✅）→ F3 FieldCover / FieldCompact（✅）
+   → F4 FieldCompact2.weak_divergence_free_off_charge_compact（✅）
+   → G1 supp(div E) ⊆ {0}（✅）
+   → G2 定系数 ∫∇φ·E = −(q/ε)φ(0)（路线已核验，见 G2.md）→ G3 δ 源实例化
 H1 BoxShell 六砖块（✅）→ H2 盒→盒通量不变（面抵消）→ H3 盒↔椭球（已判不可接）
 ```
 
-`Cutoff` 只被 `GridPartition` 接上，而 `GridPartition` 目前又没有下游——因为 F3 还没写。
-`BoxShell` 更靠外：它的下游本来就是空的（H3 已判不可接）。
-工作区里同时在写 F3 的零件 `Bump.lean`（盒子上的光滑 bump，未登记）。
+`Cutoff → GridPartition → Bump/FieldCover → FieldCompact → FieldCompact2` 现在是一条接通到 F4 的链，
+终点 `FieldCompact2` 没有下游（G2 还没写）。`BoxShell` 更靠外：它的下游本来就是空的（H3 已判不可接）。
+G2 的实现正在工作区推进（`CoulombPrep.lean`、`GaussDelta.lean`，均未登记）。
 
 ### 3.6 E · 三条判据
 
@@ -398,14 +399,14 @@ H1 BoxShell 六砖块（✅）→ H2 盒→盒通量不变（面抵消）→ H3 
 
 ## 4. 模块分层（从 import 依赖自动计算）
 
-深度 = 到 `UnifiedField` / Mathlib 的最长 **import 链**（与 §5 的常量级深度不是同一把尺子：那里最深 10 层，这里 12 层）。同层模块互不依赖。
+深度 = 到 `UnifiedField` / Mathlib 的最长 **import 链**（与 §5 的常量级深度不是同一把尺子：那里最深 10 层，这里 14 层）。同层模块互不依赖。
 
 | 深度 | 模块 | 主题 |
 | --- | --- | --- |
 | 0 | `UnifiedField` | 原文定义与单点定理：Vec3、动量、螺旋、引力、电磁、洛伦兹 |
 | 0 | `BoxFlux`、`Cutoff`、`PointChargeSource` | 三个独立起点：散度定理、一维光滑帽、狄拉克源 |
 | 1 | `Vec3Calculus`、`SolidAngleMeasure`、`LorentzReal`、`MaxwellSourceReduction`、`FieldChecks`、`HelixSourceChecks`、`GridPartition` | 向量微积分、球面测度、γ 唯一性、模层化简、力候选、螺旋够不到轴线、三维乘积单位分解 |
-| 2 | `MomentumCalculus`、`HelixCalculus`、`GravityCalculus`、`MovingFieldCalculus`、`CommonSourceLaw`、`CommonSourceChecks`、`InertialForceChecks` | 四条求导链 + 共同源代数 + 共同核 |
+| 2 | `MomentumCalculus`、`HelixCalculus`、`GravityCalculus`、`MovingFieldCalculus`、`CommonSourceLaw`、`CommonSourceChecks`、`InertialForceChecks`、`Bump` | 四条求导链 + 共同源代数 + 共同核 + 盒上的光滑 bump |
 | 3 | `MovingChargeFlux`、`MovingChargeIntegrability`、`NuclearFieldChecks`、`SectorSource`、`StreamlineFamily` | 椭球面积向量、可积性、第 9 章两条推论、带符号计数、流线族 |
 | 4 | `EllipsoidArea`、`NuclearComparison` | 面积元 = 余因子、Yukawa 对照 |
 | 5 | `EllipsoidFlux`、`NuclearCoupling` | 椭球通量 q/ε、核力耦合律 |
@@ -416,10 +417,13 @@ H1 BoxShell 六砖块（✅）→ H2 盒→盒通量不变（面抵消）→ H3 
 | 10 | `FieldBox` | `Fin 3` 坐标散度、远离电荷的盒零通量 |
 | 11 | `FieldWeak`、`BoxShell` | 弱形式、盒壳六砖块 |
 | 12 | `MaxwellVacuum` | 电荷之外的无源安培–麦克斯韦 |
+| 12 | `FieldCover` | 紧集的正管状邻域与网格参数（F3） |
+| 13 | `FieldCompact` | 连续性、可积性、网格单元刻画（F4 拼装） |
+| 14 | `FieldCompact2` | 弱形式推广到任意紧支撑、避开电荷（F4 终点） |
 
 注意和直觉相反的两点：
 
-- **最深的链在分布层**（12 层），不是物理结论层。物理结论（N1、N6）反而只有 1–2 层深——它们是**代数**结论，不依赖分析机器。
+- **最深的链在分布层**（14 层），不是物理结论层。物理结论（N1、N6）反而只有 1–2 层深——它们是**代数**结论，不依赖分析机器。
 - **`PointChargeSource`、`BoxFlux`、`Cutoff` 的项目内依赖边为 0**：只依赖 Mathlib，是三条独立起点。`BoxFlux` 已被 `FieldBox` 接上，`Cutoff` 已被 `GridPartition` 接上；只剩 `PointChargeSource` 仍无下游。
 
 ---
@@ -429,6 +433,7 @@ H1 BoxShell 六砖块（✅）→ H2 盒→盒通量不变（面抵消）→ H3 
 | 链 | 深度 | 路径（自动抽取，省略 `ZhangUnifiedField.`） |
 | --- | --- | --- |
 | 分布层主链 | 10 | `Coords3 → Qsq → fieldComponent → fieldCoords → contDiffOn_fieldCoords → hasFDerivAt_fieldCoords → deriv_fderiv_y → fderiv_trace_fieldCoords → fderiv_trace_fieldFin → moduleDivergence_fieldDerivCols → ampere_maxwell_off_charge` |
+| F4 主链（同深度） | 10 | `… → fderiv_trace_fieldFin → weak_divergence_free_off_charge → weak_divergence_free_off_charge_compact` |
 | 共同核 | 5 | `Vec3 → dot → normSq → inverse_square_flux → nuclearField_flux → nuclearStrength_flux` |
 | 核力负面链 | 5 | `Vec3 → scale → gravityTrajectoryRate → gravityRate_dot_radius → nuclearForce_tangential → no_radial_from_scalar_coupling` |
 | 修复代价 | 2 | `mass_ofMassCharge → realizes_any_pair → no_ratio_constraint` |
@@ -447,16 +452,18 @@ H1 BoxShell 六砖块（✅）→ H2 盒→盒通量不变（面抵消）→ H3 
 | --- | --- | --- |
 | `BoxShell` | 无下游 | 六砖块覆盖已证；通往 δ 源的那一步被判不可接（盒链接不上椭球 q/ε） |
 | `Cutoff` | 仅 `GridPartition` 一个下游 | F1 地基 |
-| `GridPartition` | 无下游 | F2 已完成并登记：三维乘积单位分解（`gridPsi3`、`sum_gridPsi3_eq_one`） |
-| `Bump.lean` | 未登记、未导入 | F3 零件（盒子上的光滑 bump），工作区在写 |
+| `GridPartition` | 下游是 `Bump`／`FieldCover` | F2 已完成并登记：三维乘积单位分解 |
+| `Bump` | 被 `FieldCover` 使用 | F3 零件（已登记） |
+| `FieldCompact2` | 无下游 | F4 终点；G2 的入口 |
+| `CoulombPrep.lean`、`GaussDelta.lean` | 未登记、未导入 | G2 路线的实现，工作区在写 |
 | `PointChargeSource` | 无下游 | P2-7 的狄拉克源弱连续性；尚未接入 P2-13 的 δ 源 |
 | `StreamlineFamily` | 无下游 | P2-6 的检查性结果（方向惰性、非均匀权重无共同密度） |
 | `CommonSourceChecks` | 无下游 | N3 的结论性结果，本身即终点 |
 | `ProbeShift.lean` | 未登记、未导入 | 一条 `rfl` 级搬运引理，实验残留 |
 
-反过来，按跨模块入边数，**被依赖最多**的底座是 `UnifiedField`（523 条）、`FieldSmooth`（44）、
-`SurfaceMeasure`（44）、`MovingFieldCalculus`（32）、`Cutoff`／`FieldCoords`／`MovingChargeFlux`（各 21）——
-`UnifiedField` 是公设地基，中间四个是分布层那条深链的承重墙，`Cutoff` 则是 F 前沿的地基。
+反过来，按跨模块入边数，**被依赖最多**的底座是 `UnifiedField`（523 条）、`FieldSmooth`（53）、
+`SurfaceMeasure`（46）、`MovingFieldCalculus`（32）、`FieldCoords`（31）、`Cutoff`（25）——
+`UnifiedField` 是公设地基，中间几个是分布层那条深链的承重墙，`Cutoff` 则是 F 前沿的地基。
 
 ---
 
@@ -465,7 +472,7 @@ H1 BoxShell 六砖块（✅）→ H2 盒→盒通量不变（面抵消）→ H3 
 ```bash
 export PATH="$HOME/.elan/bin:$PATH"
 
-lake build                                   # 37 个模块
+lake build                                   # 41 个模块
 lake env lean analysis/ExportDeps.lean       # 重新生成 analysis/deps.tsv
 ```
 
