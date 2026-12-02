@@ -4,7 +4,7 @@
 
 Based on the [7th revised edition](https://zhangxiangqian.me/files/统一场论（中理排版新）.pdf) (in Chinese), transcribed and checked line by line in Lean 4 + Mathlib.
 
-This file is the **single canonical document**: scope and method, current status, formula-by-formula verification, the six substantive conclusions, the three-sector merge, the item-by-item checklist, and how to reproduce everything. The per-item index (Lean declaration, file, and hypotheses for each claim) is in [CHECKLIST.md](CHECKLIST.md) (in Chinese). The bottom-up dependency map (postulates to verdict, tree-shaped) is in [DEPENDENCY.md](DEPENDENCY.md) (in Chinese).
+This file is the **single canonical document**: scope and method, current status, formula-by-formula verification, the six substantive conclusions, the three-sector merge, the item-by-item checklist, and how to reproduce everything. The per-item index (Lean declaration, file, and hypotheses for each claim) is in [CHECKLIST.md](CHECKLIST.md) (in Chinese). The bottom-up dependency map (postulates to verdict, tree-shaped) is section 11 of [README.md](README.md) (in Chinese).
 
 Contents: 0 One-line conclusion · 1 Scope and method · 2 Status · 3 Formula-by-formula verification · 4 Six substantive conclusions · 5 Three-sector merge · 6 Item-by-item checklist · 7 One open item · 8 What this document does not claim · 9 Three criteria · 10 Reproducing and continuing.
 
@@ -36,7 +36,7 @@ Zhang Xiangqian, *Unified Field Theory*, 7th revised edition (中理排版新). 
 
 In this document, **"proved" means all four of the following hold**:
 
-1. `lake build` passes for the whole project (29 registered modules, all in `defaultTargets`);
+1. `lake build` passes for the whole project (47 registered modules, all in `defaultTargets`);
 2. the sources contain no `sorry`, `admit`, custom `axiom`, `unsafe`, `opaque`, or `@[extern]`;
 3. `#print axioms` on every key theorem reports only the three standard Lean axioms `propext`, `Classical.choice`, `Quot.sound`;
 4. names are reproducible: [ChecklistAudit.lean](ChecklistAudit.lean) runs `#check` and `#print axioms` on every identifier appearing in the README, with 0 errors.
@@ -53,12 +53,12 @@ What the formalization guarantees is: **under this encoding, from these definiti
 
 | Metric | Value |
 | --- | --- |
-| Registered modules | 29 |
-| Registered lines of code | 2679 |
-| Theorems | 152 |
-| Definitions/structures | 80 |
-| Checklist items checked | 25 |
-| Checklist items open | 1 |
+| Registered modules | 47 |
+| Registered lines of code | 5576 |
+| Theorems | 291 |
+| Definitions/structures | 125 |
+| Checklist items checked | 26 |
+| Checklist items open | 0 |
 
 ### 2.2 Module inventory
 
