@@ -1,0 +1,117 @@
+\chapter{核力的误会}\label{ch:nuclear}
+
+有一年我在一个陌生的城市开车，导航说“前方三百米掉头”。我照做了，结果开进一条单行道，迎面全是喇叭。后来才发现：导航看到的是一条环形匝道，它把“绕一圈”当成了“掉头”。
+
+导航没有坏。它只是把影子的形状，当成了路的形状。
+
+张祥前的核力，也遇到了类似的事。
+
+\section{原文把什么当成了核力}
+
+原文第二十六节说得很直接：
+
+\begin{origquote}
+“$m\,d\vec{c}/dt$ 这项力在统一场论中认为是核力。”
+\end{origquote}
+
+这里 $\vec{c}$ 是光速矢量。前面说过，物体周围的空间以光速做螺旋运动；物体一动，这个光速矢量的方向也跟着变。于是 $m\,d\vec{c}/dt$ 就是“光速矢量变化”对应的那一项力。
+
+问题来了：$\vec{c}$ 是空间本身的运动，它随位置变、随时间变。你要算它的变化率，得先指定一条轨迹。原文没有把这一步写成公式，但它隐含地要求：核力场等于引力场沿轨迹的变化率。我们把那个变化率记作 $D$，并把这个认同写成一条显式假设。于是“核力”就有了一个候选身份：
+
+\[
+  D=\frac{d\vec{A}}{dt}\quad(\text{沿轨迹}),
+\]
+
+其中 $\vec{A}$ 是引力场。
+
+机器把这句话写成一个显式的模型假设（\lean{NuclearFieldHypothesis}）：$D$ 就是引力场沿轨迹的变化率。请注意“假设”两个字：原文没有把这条写成公理，它是一句隐含的认同。我们把它请到台前，是为了让后面的推论有根有据。
+
+\section{缺的那条耦合律}
+
+$D$ 的单位是“米每三次方秒”（$\mathrm{m/s^3}$），它是场的变化率，不是力。要把它变成力，得乘一个质量，再乘一个带时间量纲的系数。
+
+机器选了最朴素的一条：
+
+\[
+  \vec{F}=m\,c\,D .
+\]
+
+读作：力等于质量乘光速再乘场的变化率；$c$ 在这里充当量纲转换的系数（在 $c=1$ 的单位制里，它就退化成 $mD$）。
+
+这条规则叫标量耦合律（\lean{nuclearForce}）。它和原文第二十六节的那个候选项是接得上的：把质量变化率取成 $c\,D$，候选项就变成 $mcD$（\lean{nuclearForce_eq_momentumCandidate}）。
+
+接上之后，机器开始算后果。算出来的三件事，一件比一件麻烦。
+
+\section{第一件：静止时为零}
+
+如果物体不动，轨迹是一条点，$D=0$。于是力为零（\lean{nuclearForce_at_rest}）。
+
+这一条本身不奇怪：静止的物体当然不受“运动产生的力”。但它已经埋下了一个问题——一个只在运动时才出现的力，很难被叫作“核力”，因为核力在原子核里是时时刻刻都在的。
+
+\section{第二件：定半径运动时，力是切向的}
+
+假设物体绕原点做半径不变的圆周运动。引力场沿轨迹的变化率可以算出来：
+
+\[
+  D=\left(-\frac{Gm}{r^3}\right)\vec{v}.
+\]
+
+读作：$D$ 与速度同向（差一个负号），大小与速度成正比。
+
+代进耦合律：
+
+\[
+  \vec{F}=m\,c\left(-\frac{Gm}{r^3}\right)\vec{v}.
+\]
+
+读作：力与速度成正比，方向沿速度。
+
+机器进一步证明：这个力与径向正交（\lean{nuclearForce_tangential}）。也就是说，它不指向圆心，也不背离圆心，它只是“顺着运动方向推一把”。
+
+更狠的一条是：不可能把它写成径向力（\lean{no_radial_from_scalar_coupling}）。只要耦合是标量的，$a\vec{x}$ 形式的径向力就与切向性矛盾；$a\ne0$、$\vec{x}\ne0$ 时无解。
+
+给个数字：取 $G=1$、$m=1$、$r=1$，系数是 $-1$；速度取 $1$，力的大小就是 $mc$。换一个速度，力跟着变；换一个半径，系数跟着变。它永远沿着速度，不沿着半径。
+
+\section{第三件：它依赖试探体的速度}
+
+同一个位置，放两个速度不同的试探体，$D$ 不一样（\lean{ansatz_depends_on_velocity}）。
+
+这意味着：$D$ 不是一个“外场”。外场只依赖位置；$D$ 还依赖你拿什么去试。
+
+你可以说：“那是因为核力本来就和运动有关。”可以。但请记住：一个依赖试探体速度的“场”，在物理上更像一个力，而不是一个场。把力和场混在一起，是这套推导最根上的问题。
+
+\section{和 Yukawa 对一对}
+
+教科书里的核力，常用的模型是 Yukawa 势：径向、吸引、指数衰减。
+
+机器拿它做对照：在同样的定半径切向运动下，Yukawa 的径向力非零（\lean{yukawaRadialForce_nonzero}），而这个候选场的径向分量为零。你就算乘一个标量转换系数，也变不出一个非零的径向分量（\lean{nuclear_tangential_differs_from_yukawa}）。
+
+换句话说：这不是“系数没配好”。系数只能缩放，不能转弯。一个切向的场，乘任何数还是切向的。
+
+\section{这不是说整本书错了}
+
+再说一遍：这一章打掉的，是\emph{一种读法}——把第二十四节那个“引力场沿轨迹的变化率”读成核力场，再配一条标量耦合律。
+
+它没有说“张祥前不懂核力”，也没有说“统一场论错了”。它说的是：如果你这么读，那么力必然切向、必然正比于速度、必然依赖试探体速度。这三条，与核力的观测特征（径向、吸引、短程、近静态）全都相反。
+
+要修，就得换耦合：从标量换成非标量（比如带自旋的、张量的），或者干脆承认核力场是另一个独立的场，不从引力场的导数里长出来。前者是另一套理论，后者是另一本账。
+
+机器在这里的角色，不是裁判谁对谁错，而是把“这么读会怎样”算给你看。算完，你自己判断。
+
+\begin{technote}
+对应声明：\lean{NuclearFieldHypothesis}、\lean{nuclear_hypothesis_at_rest}、
+\lean{nuclear_hypothesis_constant_radius}（\lean{NuclearFieldChecks.lean}）；
+\lean{nuclearForce}、\lean{nuclearForce_eq_momentumCandidate}、\lean{nuclearForce_at_rest}、
+\lean{nuclearForce_constant_radius}、\lean{nuclearForce_tangential}、
+\lean{no_radial_from_scalar_coupling}（\lean{NuclearCoupling.lean}）；
+\lean{ansatz_depends_on_velocity}（\lean{NuclearSource.lean}）；
+\lean{yukawaRadialForce_nonzero}、\lean{nuclear_tangential_differs_from_yukawa}（\lean{NuclearComparison.lean}）。
+\end{technote}
+
+\begin{takeaway}
+\begin{itemize}
+  \item 把“引力场沿轨迹的变化率”当核力场，是一个隐含的模型假设。
+  \item 配上标量耦合后，力在定半径运动中是切向的、正比于速度、依赖试探体速度。
+  \item 与 Yukawa 的径向吸引对不上，而且不是调系数能解决的：标量缩放不能把切向变成径向。
+\end{itemize}
+\end{takeaway}

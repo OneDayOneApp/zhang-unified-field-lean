@@ -7,6 +7,9 @@
 
 以[第 7 版整理修订本](https://zhangxiangqian.me/files/统一场论（中理排版新）.pdf)为底本，用 Lean 4 + Mathlib 逐条转写并验证。
 
+> **通俗读物**：面向普通读者的《空间的雨——给一个统一场论做机器体检》（[paper/空间的雨——统一场论形式化通俗读本.pdf](paper/空间的雨——统一场论形式化通俗读本.pdf)）。
+> 16 章，从故事讲起，不需要数学基础；技术细节收在灰色“技术注”里，可跳过。
+
 ## 证明完成度
 
 **清单 26 / 26 全部证毕；无 `sorry`、无 `axiom`、无未证假设。**
@@ -69,7 +72,7 @@ P2-13 的完整分解与完成度见 [P2-13.md](P2-13.md)。整张依赖地图�
 | --- | --- |
 | Lean | `leanprover/lean4:v4.33.1` |
 | Mathlib | `leanprover-community/mathlib`，rev `0df444a360ea`（v4.33.1） |
-| 构建 | `lake build` → `Build completed successfully (2769 jobs)`，退出码 0 |
+| 构建 | `lake build` → `Build completed successfully (2886 jobs)`，退出码 0 |
 | 语言设置 | `autoImplicit false`（`UnifiedField.lean`） |
 | CI | GitHub Actions：`lean-action` 构建 + `ChecklistAudit.lean` 公理审计 |
 

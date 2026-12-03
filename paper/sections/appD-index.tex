@@ -1,0 +1,116 @@
+\chapter{给技术读者的索引}\label{app:index}
+
+这一章是给愿意继续往下钻的人准备的：哪一章对应原文哪一节、哪一段代码，以及每个模块大致管什么。
+
+\section{章、原文与代码}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.16\linewidth} p{0.34\linewidth} L@{}}
+\toprule
+本书 & 原文位置 & 主要模块 \\
+\midrule
+第 1--2 章 & 前言、第一节 & （故事与方法，无对应代码） \\
+第 3 章 & 全文（转写约定） & \leanb{UnifiedField} 及全项目 \\
+第 4 章 & 第十九节；封面动量方程 & \leanb{UnifiedField}、\leanb{HelixCalculus}、\leanb{MomentumCalculus} \\
+第 5 章 & 第二十二节 & \leanb{UnifiedField}、\leanb{LorentzReal} \\
+第 6 章 & 第二十四、二十八节 & \leanb{UnifiedField}、\leanb{SolidAngleMeasure}、\leanb{StreamlineFamily} \\
+第 7 章 & 第三十一、三十六、四十节 & \leanb{UnifiedField}、\leanb{FieldChecks}、\leanb{MovingFieldCalculus}、\leanb{MovingChargeFlux} \\
+第 8 章 & 第二十五、二十六节 & \leanb{FieldChecks}、\leanb{MomentumCalculus}、\leanb{InertialForceChecks} \\
+第 9 章 & 第二十四节 & \leanb{CommonSourceLaw}（N1、N2） \\
+第 10 章 & 第二十四、三十一节 & \leanb{CommonSourceChecks}（N3） \\
+第 11 章 & 第二十四、二十六节 & \leanb{NuclearFieldChecks}、\leanb{NuclearCoupling}、\leanb{NuclearComparison}（N4） \\
+第 12 章 & 第二十四节 & \leanb{NuclearSource}、\leanb{CommonSourceLaw}（N5） \\
+第 13 章 & — & \leanb{SectorSource}（N6） \\
+第 14 章 & 第二十四、四十节 & \leanb{EllipsoidArea} 至 \leanb{MaxwellSource} \\
+第 15 章 & 第二十三、二十四节 & \leanb{SectorMerge} \\
+第 16 章 & 全文 & （判定，无单独模块） \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{四十七个模块}
+
+“定理”一列是 \leanb{theorem} 与 \leanb{lemma} 的数量；合计 291。
+
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.28\linewidth} r p{0.56\linewidth}@{}}
+\toprule
+模块 & 定理 & 主题 \\
+\midrule
+\endfirsthead
+\toprule
+模块 & 定理 & 主题 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanb{UnifiedField} & 25 & 原文公式的忠实转写：动量约束、螺旋、引力、电磁、洛伦兹 \\
+\leanb{Vec3Calculus} & 0 & 向量分量求导的辅助定义 \\
+\leanb{HelixCalculus} & 5 & 螺旋弧长与光速条件 \\
+\leanb{MomentumCalculus} & 1 & 动量四项的统一求导 \\
+\leanb{GravityCalculus} & 3 & 引力场沿轨迹的导数 \\
+\leanb{LorentzReal} & 2 & 实数域上的 $\gamma$ 唯一性 \\
+\leanb{FieldChecks} & 9 & 动量四项、立体角密度、四条无源麦克斯韦方程 \\
+\leanb{MovingFieldCalculus} & 5 & 匀速运动电荷的空间/时间导数 \\
+\leanb{NuclearFieldChecks} & 2 & 第二十四节“核力猜想”的两条推论 \\
+\leanb{SolidAngleMeasure} & 2 & 球面测度上的通量积分 \\
+\leanb{PointChargeSource} & 2 & 狄拉克源与弱连续性 \\
+\leanb{InertialForceChecks} & 2 & 惯性项与牛顿引力的符号 \\
+\leanb{HelixSourceChecks} & 3 & 螺旋够不到轴线、也够不到球冠 \\
+\leanb{NuclearComparison} & 2 & 与静态 Yukawa 模型的对比 \\
+\leanb{CommonSourceChecks} & 1 & 不可唯一预测的反例 \\
+\leanb{MovingChargeFlux} & 3 & 椭球面积向量与通量 \\
+\leanb{MaxwellSourceReduction} & 2 & 分布可用的线性代数化简 \\
+\leanb{MovingChargeIntegrability} & 4 & 逆平方界、局部可积、与检验函数配对 \\
+\leanb{CommonSourceLaw} & 7 & 共同源代数与共同通量核 \\
+\leanb{SectorSource} & 8 & 带符号计数：$m$ 与 $q$ 独立 \\
+\leanb{NuclearCoupling} & 8 & 核力标量耦合律及其后果 \\
+\leanb{NuclearSource} & 7 & 屏蔽径向源的四条特征 \\
+\leanb{SectorMerge} & 8 & 三扇区合流为“耦合 $\times$ 角密度” \\
+\leanb{StreamlineFamily} & 6 & 流线族：方向、权重、计数测度 \\
+\leanb{EllipsoidArea} & 7 & 椭球参数化面积元 = 余因子向量 \\
+\leanb{EllipsoidFlux} & 10 & 面积因子导出通量 $q/\eps$ \\
+\leanb{SurfaceMeasure} & 7 & 曲面测度与换元定理 \\
+\leanb{BoxFlux} & 1 & 无散场在盒子上的零通量 \\
+\leanb{FieldSmooth} & 10 & 电场分量的连续性、$C^1$ 与 Fréchet 导数 \\
+\leanb{FieldTrace} & 10 & 电场散度为零：\leanb{fderiv} 的迹 \\
+\leanb{FieldCoords} & 4 & 坐标搬运：\leanb{Coords3} 与 $\R^3$ 坐标 \\
+\leanb{FieldBox} & 5 & \leanb{fderiv} 搬运、坐标散度为零、盒零通量 \\
+\leanb{FieldWeak} & 4 & 散度分解与弱形式 \\
+\leanb{MaxwellVacuum} & 2 & 电荷之外的无源安培--麦克斯韦 \\
+\leanb{BoxShell} & 2 & 盒壳的阶梯分解（已弃用支线） \\
+\leanb{Cutoff} & 4 & 一维光滑帽与网格单位分解的入口 \\
+\leanb{GridPartition} & 12 & 三维乘积单位分解：支撑、光滑性、求和为 1 \\
+\leanb{Bump} & 5 & 盒子上的光滑 bump \\
+\leanb{FieldCover} & 3 & 紧集的正管状邻域与网格参数 \\
+\leanb{FieldCompact} & 6 & 连续性、可积性、网格单元刻画 \\
+\leanb{FieldCompact2} & 3 & 弱形式推广到任意紧支撑 \\
+\leanb{CoulombPrep} & 9 & 极坐标分解、球面面积 $4\pi$、径向 FTC \\
+\leanb{GaussDelta} & 9 & 线性换元 $\operatorname{diag}(1,s,s)$、行列式 $s^2$、换元公式 \\
+\leanb{CoulombEuclid} & 18 & 欧氏空间上的各向同性库仑系数 $-4\pi$ \\
+\leanb{EuclidTransport} & 11 & $\R^3$ 坐标与欧氏空间之间的测度传输 \\
+\leanb{GaussCoefficient} & 22 & 定系数主定理 $\int\nabla\varphi\cdot\vec{E}=-(4\pi k/(1-\beta^2))\varphi(0)$ \\
+\leanb{MaxwellSource} & 10 & $\delta$ 源实例化：$\operatorname{curl}\vec{B}=\partial_t\vec{E}+\beta(q/\eps)\delta_0$ \\
+\end{longtable}
+}
+
+\section{六条结论与关键声明}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.08\linewidth} p{0.40\linewidth} L@{}}
+\toprule
+编号 & 一句话 & 关键声明 \\
+\midrule
+N1 & 标量共同源锁死荷质比 & \leanb{charge_mass_ratio_universal} \\
+N2 & 标量源装不下中性物质 & \leanb{scalar_cannot_separate} \\
+N3 & 仅凭运动数据不能预测场 & \leanb{no_electric_predictor_from_momentum_data} \\
+N4 & 第二十四节的候选场不能是核力 & \leanb{no_radial_from_scalar_coupling} \\
+N5 & 屏蔽不能由公理推出 & \leanb{uniform_density_strength}、\leanb{inverse_square_flux} \\
+N6 & 修复的代价是零预言 & \leanb{no_ratio_constraint} \\
+C & 三扇区合流 & \leanb{gravity_is_sectorStrength}、\leanb{nuclear_is_sectorStrength} \\
+D & 分布形式的电高斯定律 & \leanb{grad_dot_field_integral} \\
+\bottomrule
+\end{tabularx}
+\end{center}

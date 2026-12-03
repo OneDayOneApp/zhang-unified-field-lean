@@ -1,0 +1,51 @@
+\chapter{想自己验证？三条命令}\label{app:repro}
+
+这本书里的每一句话，理论上你都可以自己重跑一遍。不需要信我们。
+
+\section{先准备}
+
+你需要一台 macOS 或 Linux 电脑（Windows 可以用 WSL），以及：
+
+\begin{itemize}
+  \item 一个 \Lean{} 工具链管理器 \lean{elan}；
+  \item 本仓库的代码：\url{https://github.com/OneDayOneApp/zhang-unified-field-lean}。
+\end{itemize}
+
+第一次构建会下载 Mathlib，时间比较长。仓库里带了缓存，正常情况下会快很多。
+
+\section{三条命令}
+
+\begin{verbatim}
+export PATH="$HOME/.elan/bin:$PATH"
+lake build
+lake env lean ChecklistAudit.lean
+\end{verbatim}
+
+第一条命令把 \Lean{} 放进路径。第二条编译整个项目。第三条把清单里的全部声明重新检查一遍，并打印每条定理用了哪些公理。
+
+\section{你应该看到什么}
+
+\begin{itemize}
+  \item 第二条命令以 \lean{Build completed successfully} 结束，退出码为 0；本书对应的快照是 2\,886 个构建任务。
+  \item 第三条命令输出 0 个错误；不出现 \lean{sorryAx}；每条定理的 \texttt{\#print axioms} 只有 \lean{propext}、\lean{Classical.choice}、\lean{Quot.sound} 三条。
+\end{itemize}
+
+如果哪一步报错，先看是不是工具链版本不对：本项目固定使用 \lean{leanprover/lean4:v4.33.1}，Mathlib 版本写在 \lean{lake-manifest.json} 里。
+
+\section{想改点什么？}
+
+\begin{itemize}
+  \item 改一个定义，重新跑 \lean{lake build}，看看哪些定理跟着坏了——这是理解“哪条假设在承重”最快的办法。
+  \item 重新生成依赖图：\lean{lake env lean analysis/ExportDeps.lean}，它会写出 \lean{analysis/deps.tsv}。
+  \item 想核对清单：\lean{CHECKLIST.md} 里每一条都列了对应的声明、文件与前提。
+\end{itemize}
+
+\section{一句提醒}
+
+能编译，不代表转写忠实。机器只保证“从这些定义出发，结论成立”；定义本身是不是原文的意思，得由人来判断。这也是第十六章《裁判的边界》反复强调的那件事。
+
+\begin{verbatim}
+# CI 每次 push 都会跑：
+#   lake build
+#   lake env lean ChecklistAudit.lean
+\end{verbatim}

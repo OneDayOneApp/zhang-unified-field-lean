@@ -1,0 +1,62 @@
+\chapter{二十六条清单，一句话一条}\label{app:list}
+
+这是整个项目的“体检项目单”。
+
+一开始，它只是三张纸上的二十六行字：第一张（P1）问“动量求导出来的四项，各自在什么条件下等于一个力”；第二张（P2）问“场与源的关系能不能一条一条落实”；第三张（P3）问“三个扇区能不能共用一个源”。
+
+后来，每一行都变成了 Lean 里的一条或几条定理；再后来，每一行后面都打了一个勾。
+
+读这张表不需要懂代码。你只要看三列：这一条问的是什么（第二列），机器用哪条定理回答（第三列），答完了没有（第四列）。
+
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.06\linewidth} p{0.38\linewidth} p{0.46\linewidth} c@{}}
+\toprule
+编号 & 这一条问什么 & 关键 \Lean{} 声明 & 状态 \\
+\midrule
+\endfirsthead
+\toprule
+编号 & 这一条问什么 & 关键 \Lean{} 声明 & 状态 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+P1-1 & 动量求导得到的四个带符号项（电、磁、核、惯性）能不能写成一组？ & \leanb{momentumTerms}、\leanb{MomentumTerms} & \ok \\
+P1-2 & 电场项等于 $q\vec{E}$，对 $\vec{E}$ 提出了什么条件？ & \leanb{electric_match_iff} & \ok \\
+P1-3 & 磁场项要等于 $q(\vec{v}\times\vec{B})$，是否要求质量不变？ & \leanb{magnetic_match_forces_mass_rate_zero}、\leanb{mass_terms_zero} & \ok \\
+P1-4 & 惯性项与引力的符号：什么时候抵消、什么时候相等？ & \leanb{inertial_balances_gravity_iff}、\leanb{inertial_equals_gravity_iff} & \ok \\
+P1-5 & 核力标量耦合律 $F=mcD$ 会带来什么后果？ & \leanb{nuclearForce}、\leanb{nuclearForce_tangential}、\leanb{no_radial_from_scalar_coupling} & \ok \\
+\midrule
+P2-1 & 两块角域有“共同密度”的充要条件是什么？ & \leanb{common_density_iff}、\leanb{uniform_density_eq_average} & \ok \\
+P2-2 & 引力场的球面通量能不能写成“总条数”的函数？ & \leanb{gravity_radial}、\leanb{gravity_spherical_flux}、\leanb{gravity_flux_from_count} & \ok \\
+P2-3 & 匀速运动的电荷，其场是否满足四条无源麦克斯韦方程？ & \leanb{moving_fields_maxwell_at_derivatives} & \ok \\
+P2-4 & 把“引力场沿轨迹的变化率”当核力场，会预言什么？ & \leanb{nuclear_hypothesis_at_rest}、\leanb{nuclear_hypothesis_constant_radius} & \ok \\
+P2-5 & 单条螺旋能不能碰到轴线或球冠？ & \leanb{helix_misses_axis}、\leanb{helix_no_axial_sphere_point} & \ok \\
+P2-6 & 一族的位移线：方向、权重、计数测度如何进入质量与通量？ & \leanb{familyMass_independent_of_directions}、\leanb{induced_flux_from_count} & \ok \\
+P2-7 & 移动点电荷的狄拉克源，是否满足弱形式的电荷守恒？ & \leanb{chargeSourceAction}、\leanb{moving_charge_weak_continuity} & \ok \\
+P2-8 & 椭球面上的电通量与磁通各是多少？ & \leanb{moving_charge_ellipsoid_flux}、\leanb{moving_magnetic_ellipsoid_normal} & \ok \\
+P2-9 & 哪些线性代数化简可以搬到分布层面？ & \leanb{ampere_from_gauss_for_translation}、\leanb{magnetic_gauss_from_longitudinal_faraday} & \ok \\
+P2-10 & 亚光速点电荷的场，是否有逆平方界、是否局部可积？ & \leanb{movingElectricCoordinate_bound}、\leanb{movingElectricCoordinate_locallyIntegrable} & \ok \\
+P2-11 & 定半径切向运动下，候选场与 Yukawa 径向力能否重合？ & \leanb{nuclear_tangential_differs_from_yukawa} & \ok \\
+P2-12 & 一个独立的屏蔽核力源，能不能同时做到径向、吸引、静态、短程？ & \leanb{screening}、\leanb{screenedCoupling}、\leanb{nuclearField_flux} & \ok \\
+P2-13 & 点电荷的电高斯定律与法拉第定律，能否写成分布形式？ & \leanb{grad_dot_field_integral}、\leanb{ampere_maxwell_delta_source} & \ok \\
+\midrule
+P3-1 & 动量模型能否决定电荷？ & \leanb{momentum_does_not_fix_electric_source} & \ok \\
+P3-2 & 只读运动数据的预测函数，能否复现全部库仑场？ & \leanb{no_electric_predictor_from_momentum_data} & \ok \\
+P3-3 & 记录一个场，究竟需要哪些额外输入？ & \leanb{geometricMass}、\leanb{coulombField}、\leanb{NuclearFieldHypothesis} & \ok \\
+P3-4 & 质量与电荷能否写成同一个代数形式？ & \leanb{CountedSource.strength}、\leanb{geometricMass_eq_strength} & \ok \\
+P3-5 & 引力与库仑，是否共用一个几何核？ & \leanb{inverse_square_flux}、\leanb{gravity_flux_common_kernel}、\leanb{coulomb_flux_common_kernel} & \ok \\
+P3-6 & 共用标量计数的代价是什么？ & \leanb{strength_div_eq_coupling_div}、\leanb{charge_mass_ratio_universal}、\leanb{scalar_cannot_separate} & \ok \\
+P3-7 & 换成两条带符号计数，能否让质量与电荷独立？ & \leanb{SignedSource}、\leanb{realizes_any_pair}、\leanb{counts_roundtrip} & \ok \\
+P3-8 & 三个扇区能否合流成同一个式子？ & \leanb{sectorStrength}、\leanb{gravity_is_sectorStrength}、\leanb{nuclear_is_sectorStrength} & \ok \\
+\end{longtable}
+}
+
+这张表合起来说明三件事。
+
+第一，\emph{能算的算对了}。P1 与 P2 的绝大多数条目，都是“把原文的公式写成机器能读的形式，然后验证它成立”。引力、库仑、洛伦兹、麦克斯韦，一条一条都对得上。
+
+第二，\emph{不能算的地方，缺口都在同一处}。P3 的八条，问的都是“共同源”。答案不是“某条公式错了”，而是“标量计数这个读法，装不下质量与电荷的独立性”。缺口是结构性的，不是计算性的。
+
+第三，\emph{补上缺口要付代价}。P3-7 给出了修复方案（两条带符号计数），P3-8 给出了修复后的统一形态；但修复的代价——零预言——也写在表里。
+
+二十六行，二十六个勾。勾不是终点，它只是把“这里已经查过”标出来，好让后来的人知道从哪里接着往下走。

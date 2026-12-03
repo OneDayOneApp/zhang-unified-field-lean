@@ -1,0 +1,150 @@
+% ---------------------------------------------------------------------------
+%  《空间的雨》——共享导言区
+%  用法：\documentclass[UTF8,fontset=mac,11pt,a4paper,openany]{ctexbook}
+%        \input{preamble.tex}
+%  编译：cd paper && ./build.sh（xelatex 两遍）
+% ---------------------------------------------------------------------------
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage[a4paper, top=2.6cm, bottom=2.6cm, left=2.6cm, right=2.6cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\hypersetup{
+  hidelinks,
+  bookmarksnumbered,
+  pdftitle={空间的雨：给一个统一场论做机器体检},
+  pdfauthor={形式化工程},
+  pdfsubject={张祥前《统一场论》第七版的 Lean 4 之旅},
+}
+
+% --- 版式 ---------------------------------------------------------------
+\linespread{1.42}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\setcounter{tocdepth}{0}
+\setlength{\headheight}{14pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small 空间的雨}
+\fancyhead[RO]{\small\leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\ctexset{
+  chapter/name   = {第,章},
+  chapter/format = {\Huge\bfseries\centering},
+  chapter/beforeskip = {10pt},
+  chapter/afterskip  = {36pt},
+  section/format = {\large\bfseries\raggedright},
+  subsection/format = {\normalsize\bfseries\raggedright},
+  part/name = {第,部},
+  part/format = {\Huge\bfseries\centering},
+  part/beforeskip = {0pt},
+}
+
+\captionsetup{font=small, labelfont=bf, labelsep=quad}
+\setlength{\LTcapwidth}{\linewidth}
+
+% --- 定理类环境（技术章节备用，正文以叙述为主） -------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\renewcommand{\proofname}{证明}
+
+% --- 记号宏 -------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\inner}[2]{\langle #1,\, #2\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\fullangle}{\Omega_{4\pi}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lean}{\textsf{Lean}}
+\newcommand{\cx}{\vec{c}}
+\newcommand{\vx}{\vec{v}}
+\newcommand{\grav}{\vec{A}}
+\newcommand{\E}{\vec{E}}
+\newcommand{\B}{\vec{B}}
+\newcommand{\rr}{\vec{r}}
+
+% Lean 名 / 文件名（下划线等无需转义）
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+% 可断行的标识符（表格里用，url 会在下划线处断行）
+\newcommand{\leanb}[1]{\nolinkurl{#1}}
+
+% --- 三种盒子 -----------------------------------------------------------
+\definecolor{leanbg}{gray}{0.93}
+\definecolor{takebg}{RGB}{246,243,236}
+\definecolor{techline}{gray}{0.55}
+
+% “Lean 对应”浅色条
+\newcommand{\leanref}[1]{%
+  \par\noindent
+  \colorbox{leanbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \small\sffamily Lean：\,#1}}%
+  \par\smallskip}
+
+% 技术注：灰底小字（黑体），给懂行的人
+\newenvironment{technote}
+  {\par\vspace{6pt}\noindent\rule{\linewidth}{0.4pt}\par\nopagebreak
+   \footnotesize\heiti\color{black!72}%
+   \begin{trivlist}\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}%
+   \item\relax\textbf{技术注}\quad\ignorespaces}
+  {\end{trivlist}\par\vspace{2pt}}
+
+% 原文摘录：灰色小字
+\newenvironment{origquote}
+  {\par\smallskip\small\color{black!70}%
+   \begin{trivlist}\item\relax\textbf{原文}\quad\ignorespaces}
+  {\end{trivlist}\par\vspace{2pt}}
+
+% 本章要点：上下细线
+\newsavebox{\takebox}
+\newenvironment{takeaway}
+  {\par\medskip\noindent
+   \begin{lrbox}{\takebox}%
+   \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+   \vspace{4pt}\textbf{本章要点}\par\smallskip\small\ignorespaces}
+  {\vspace{4pt}\end{minipage}\end{lrbox}%
+   \colorbox{takebg}{\usebox{\takebox}}\par\medskip}
+
+% 章前题词
+\newcommand{\chapterquote}[2]{%
+  \begin{flushright}\small\itshape #1\\[2pt]——#2\end{flushright}}
+
+% 对话行（尾声用）
+\newcommand{\say}[2]{\par\noindent\textbf{#1}：#2\par}
+
+% 表格列型
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+
+\newcommand{\ok}{\textcolor{green!40!black}{$\checkmark$}}
+\newcommand{\no}{\textcolor{red!60!black}{$\times$}}

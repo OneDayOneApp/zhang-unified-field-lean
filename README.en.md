@@ -31,7 +31,7 @@ Zhang Xiangqian, *Unified Field Theory*, 7th revised edition (中理排版新). 
 | --- | --- |
 | Lean | `leanprover/lean4:v4.33.1` |
 | Mathlib | `leanprover-community/mathlib`, rev `0df444a360ea` (v4.33.1) |
-| Build | `lake build` → `Build completed successfully (2769 jobs)`, exit code 0 |
+| Build | `lake build` → `Build completed successfully (2886 jobs)`, exit code 0 |
 | Language settings | `autoImplicit false` (`UnifiedField.lean`) |
 | CI | GitHub Actions: `lean-action` build + `ChecklistAudit.lean` axiom audit |
 

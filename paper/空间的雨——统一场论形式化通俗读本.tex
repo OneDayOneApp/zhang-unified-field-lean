@@ -1,0 +1,93 @@
+% !TEX program = xelatex
+% ---------------------------------------------------------------------------
+%  《空间的雨》
+%  给一个统一场论做机器体检
+%  张祥前《统一场论》第七版的 Lean 4 之旅
+%
+%  编译：cd paper && ./build.sh
+% ---------------------------------------------------------------------------
+\documentclass[UTF8, fontset=mac, 11pt, a4paper, openany]{ctexbook}
+
+\input{preamble.tex}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+%  扉页
+% ---------------------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{2.2cm}
+
+{\Huge\bfseries 空\quad 间\quad 的\quad 雨\par}
+
+\vspace{1.1cm}
+
+{\LARGE 给一个统一场论做机器体检\par}
+
+\vspace{1.4cm}
+
+{\large 张祥前《统一场论》第七版的 \Lean{} 4 之旅\par}
+
+\vspace{3.2cm}
+
+{\large 形式化工程\par}
+
+\vspace{0.5cm}
+
+{\small \url{https://github.com/OneDayOneApp/zhang-unified-field-lean}\par}
+
+\vfill
+
+{\small 底本：张祥前《统一场论》第七版（整理修订本）\par}
+{\small 底本版权归原作者所有，仅用于转写与核验\par}
+
+\vspace{1.2cm}
+{\small 2026 年 12 月\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------------------
+\frontmatter
+\tableofcontents
+\clearpage
+
+\input{sections/00-prologue.tex}
+
+% ---------------------------------------------------------------------------
+\mainmatter
+
+\part{\texorpdfstring{裁\quad 判}{裁判}}
+\input{sections/ch01-dream.tex}
+\input{sections/ch02-judge.tex}
+\input{sections/ch03-translation.tex}
+
+\part{\texorpdfstring{复\quad 现}{复现}}
+\input{sections/ch04-light.tex}
+\input{sections/ch05-einstein.tex}
+\input{sections/ch06-rain.tex}
+\input{sections/ch07-em.tex}
+\input{sections/ch08-force.tex}
+
+\part{\texorpdfstring{意\quad 外}{意外}}
+\input{sections/ch09-receipt.tex}
+\input{sections/ch10-invisible.tex}
+\input{sections/ch11-nuclear.tex}
+\input{sections/ch12-range.tex}
+\input{sections/ch13-two.tex}
+
+\part{\texorpdfstring{深\quad 处}{深处}}
+\input{sections/ch14-needle.tex}
+\input{sections/ch15-oneness.tex}
+\input{sections/ch16-limit.tex}
+
+\clearpage
+\input{sections/99-epilogue.tex}
+
+% ---------------------------------------------------------------------------
+\appendix
+\input{sections/appA-dict.tex}
+\input{sections/appB-list.tex}
+\input{sections/appC-repro.tex}
+\input{sections/appD-index.tex}
+
+\end{document}

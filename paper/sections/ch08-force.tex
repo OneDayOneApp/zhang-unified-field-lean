@@ -1,0 +1,134 @@
+\chapter{力的四个候选人}\label{ch:force}
+
+一家公司招一个“力”的岗位。来了四个候选人，每人拿一张身份证，上面写着一行数学式子。面试官只问一个问题：在什么条件下，你等于我们想要的那个力？
+
+第一个说：我等于电场力。第二个说：我等于磁场力。第三个说：我等于惯性力，也等于万有引力。第四个说：我等于核力。
+
+面试官是台机器。它不看你从哪里来，只看你能不能把条件说清楚。
+
+\section{一张身份证，四个名字}
+
+原文第二十六节，把动量对时间求导：
+
+\begin{origquote}
+“在统一场论中，$\vec{c}\,dm/dt$ 被认为是电场力，$\vec{v}\,dm/dt$ 被认为是磁场力，$m\,d\vec{v}/dt$ 牛顿第二定理中的惯性力，也等价于万有引力，$m\,d\vec{c}/dt$ 是核力。”
+\end{origquote}
+
+用大白话说：动量 $m(\vec{c}-\vec{v})$ 对时间求导，会掉出四项；原文给这四项各发了一张身份证，分别叫电场力、磁场力、惯性力、核力。
+
+机器照做。它把四项写成一个结构（\lean{momentumTerms}）：
+
+\[
+  \underbrace{\dot m\,\vec{c}}_{\text{电}},\qquad
+  \underbrace{-\dot m\,\vec{v}}_{\text{磁}},\qquad
+  \underbrace{m\,\dot{\vec{c}}}_{\text{核}},\qquad
+  \underbrace{-m\,\dot{\vec{v}}}_{\text{惯性}}.
+\]
+
+读作：前两项是“质量在变”，后两项是“光速矢量在变”和“速度在变”。符号都照原文保留。
+
+求导本身是一条定理（\lean{movingMomentum_hasDerivAt}）：只要 $m$、$\vec{c}$、$\vec{v}$ 在同一时刻可微，四项加起来就是动量的导数。这一步没有争议，是微积分。
+
+有争议的是下一步：这四项，凭什么各叫一个力？
+
+\section{第一位：电场力}
+
+机器问：电场候选项 $\dot m\,\vec{c}$，什么时候等于 $q\vec{E}$？
+
+答案是（\lean{electric_match_iff}）：当且仅当
+
+\[
+  \vec{E}=\frac{\dot m}{q}\,\vec{c},
+\]
+
+前提是 $q\ne0$。
+
+读作：如果质量在减少，而且减少的方式恰好沿光速方向，那么它看起来就像一个电场。电场的三个分量被完全定死，没有自由度。
+
+这句话有意思的地方在于它的\emph{方向}：不是“电场导致质量变化”，而是“质量变化可以被读成电场”。这是一个翻译，不是一个因果故事。
+
+\section{第二位：磁场力}
+
+磁场候选项是 $-\dot m\,\vec{v}$。它要和 $q(\vec{v}\times\vec{B})$ 相等。
+
+机器证明（\lean{magnetic_match_forces_mass_rate_zero}）：在速度不为零的前提下，这个等式成立的必要条件是
+
+\[
+  \dot m=0 .
+\]
+
+读作：只要质量还在变，磁场候选项就不可能等于标准的磁场力；要让它们相等，质量必须先“冻住”。
+
+为什么？把等式两边都对 $\vec{v}$ 点乘。左边是 $-\dot m\,|\vec{v}|^2$，右边是 0（叉积垂直于 $\vec{v}$）。于是 $\dot m\,|\vec{v}|^2=0$；速度不为零，只能 $\dot m=0$。
+
+一旦 $\dot m=0$，前两项同时消失（\lean{mass_terms_zero}）；物体静止时，磁场候选项本来就是零（\lean{magnetic_candidate_at_rest}）。
+
+这一段读起来像挑刺，其实是全书方法论的一个缩影：先把“相等”写出来，再问它在什么条件下才可能。条件不满足，就不是“差不多”，是“不成立”。
+
+\section{第三位：惯性力与引力}
+
+第三位候选人最狡猾。它有两个身份：惯性力，和万有引力。
+
+惯性候选项是 $-m\vec{a}$；万有引力在同一个参考系里写成 $m\vec{g}$。机器问：这两个什么时候抵消？
+
+答案（\lean{inertial_balances_gravity_iff}）：当且仅当
+
+\[
+  \vec{a}=\vec{g}.
+\]
+
+读作：自由落体的加速度，正好等于引力场强度——这就是“惯性质量等于引力质量”的那句话，被写成了一个等式。
+
+如果问的不是“抵消”，而是“直接相等”呢？答案就翻了个符号（\lean{inertial_equals_gravity_iff}）：
+
+\[
+  -m\vec{a}=m\vec{g}\quad\Longleftrightarrow\quad \vec{a}=-\vec{g}.
+\]
+
+一个负号，两种物理。写论文的时候，这个负号常常被“显然”掉；机器不掉，它把两种情形分开证。
+
+\section{第四位：核力}
+
+第四位候选人 $m\dot{\vec{c}}$，原文叫它核力。
+
+机器在这里停了一下：这一项要变成“力”，还缺一条把 $\dot{\vec{c}}$ 和具体的场连起来的规则。这条规则怎么定、定了之后会发生什么，是第十一章的事。这里只留一句话：第四位的面试，比前三位长得多。
+
+\section{面试官的评语}
+
+四场面试下来，机器给出的不是“谁是真力”，而是一张条件表：
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.16\linewidth} p{0.30\linewidth} L@{}}
+\toprule
+候选人 & 等于标准力的条件 & 备注 \\
+\midrule
+电场项 & $\vec{E}=(\dot m/q)\vec{c}$ & 要求 $q\ne0$ \\
+磁场项 & $\dot m=0$ & 要求 $\vec{v}\ne0$ \\
+惯性项 & $\vec{a}=\vec{g}$（抵消）或 $\vec{a}=-\vec{g}$（相等） & 要求 $m\ne0$ \\
+核力项 & 需要额外的耦合律 & 见第十一章 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+量纲上，这四项在 SI 里都是牛顿：质量变化率乘速度是 $\mathrm{kg\cdot m/s^2}$，质量乘加速度也是；磁场那一项用 $q(\vec{v}\times\vec{B})$ 比较，单位也对得上。
+
+但量纲一致不等于物理同一。机器能证明的，是“在这一组条件下，这个数学项等于那个数学项”；它不能证明“这个数学项\emph{就是}那个力”。后者是一个解释，解释是人给的。
+
+这不是贬低。恰恰相反：把“解释”和“等式”分开，才能看清哪些争论是可以算清的，哪些只是措辞。
+
+\begin{technote}
+对应声明：\lean{MomentumTerms}、\lean{momentumTerms}、\lean{movingMomentum_hasDerivAt}（\lean{FieldChecks.lean}、\lean{MomentumCalculus.lean}）。
+电场匹配 \lean{electric_match_iff} 的前提是 $q\ne0$；
+磁场匹配 \lean{magnetic_match_forces_mass_rate_zero} 的前提是 $|\vec{v}|^2\ne0$；
+惯性--引力两条 \lean{inertial_balances_gravity_iff}、\lean{inertial_equals_gravity_iff} 的前提是 $m\ne0$，
+且使用同一参考系、同一测试质量。
+\end{technote}
+
+\begin{takeaway}
+\begin{itemize}
+  \item 四项来自一次求导；把它们叫四种力，是解释，不是数学。
+  \item 每一项“等于标准力”都有精确条件：电场要求 $q\ne0$，磁场要求质量不变，惯性要求 $\vec{a}=\vec{g}$。
+  \item 机器把条件摆上桌；至于这张桌子叫不叫“统一”，是另一个问题。
+\end{itemize}
+\end{takeaway}

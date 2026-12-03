@@ -1,0 +1,124 @@
+\chapter{一个核，三条密度律}\label{ch:oneness}
+
+老房子的院子里有三个水龙头：厨房一个、厕所一个、院子里一个。管子是同一根，水压是同一个，可三个龙头流出来的水，大小不一样。
+
+你不能说“它们是三个东西”，因为管子确实是通的。你也不能说“它们是同一个东西”，因为拧开哪个，出来的水不一样多。
+
+统一场论走到最后，面对的是同一种局面。
+
+\begin{origquote}
+“认定物理上四大场【引力场、电场、磁场、核力场】合在一起就是以圆柱状螺旋式运动的空间。”
+\end{origquote}
+用大白话说：四种力不是四个东西，是同一种空间运动的四张面孔。这一章要检查的，就是这“四张面孔”到底有多像。
+
+\section{把三个扇区摆在一起}
+
+前面几章，我们分别看了引力、电磁、核力。现在把它们摆到一张桌子上。
+
+机器抽出两个概念：\emph{角密度}（单位立体角里有多少条线）和\emph{源强度}（耦合乘角密度）。然后证明：三个扇区的源强度，都是同一个代数形式（\lean{sectorStrength}）：
+
+\[
+  \text{强度}=\text{耦合}\times\text{角密度}.
+\]
+
+具体到三个扇区：
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.14\linewidth} p{0.40\linewidth} p{0.16\linewidth} L@{}}
+\toprule
+扇区 & 角密度 & 耦合 & 通量随半径 \\
+\midrule
+引力 & $\mathrm{count}/\Omega$ & $G$ & 不变 \\
+电磁 & $(c_+\pm c_-)/\Omega$ & $k_q$ & 不变 \\
+核力 & $\rho\,e^{-\mu r}(1+\mu r)$ & $g$ & 指数衰减 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+表里那个“$\pm$”不是偷懒：质量取和，电荷取差。两条计数，两种读法，同一个角密度。
+
+机器逐条证明了这张表：
+
+\begin{itemize}
+  \item 引力的几何质量，就是“耦合乘角密度”（\lean{gravity_is_sectorStrength}）；
+  \item 均匀角密度让强度与半径无关（\lean{uniform_density_strength}）；
+  \item 电磁的质量强度与电荷强度，也是同一个形式（\lean{mass_is_sectorStrength}、\lean{charge_is_sectorStrength}）；
+  \item 核力的屏蔽密度，还是同一个形式（\lean{nuclear_is_sectorStrength}）。
+\end{itemize}
+
+四条定理，一个骨架。这就是“合流”的字面意思：不是三个东西变成了一个，是三个东西被写成了同一种句子。
+
+\section{同一个核}
+
+比“同一个代数”更具体的，是“同一个几何核”。
+
+回忆第六章那把伞：球面通量等于“总面积乘径向分量”，均匀性让两个因子抵消，于是通量与半径无关。机器把这件事抽成一条引理（\lean{inverse_square_flux}）：
+
+\[
+  \int \left(\frac{\kappa}{r^3}\vec{x}\right)\cdot\frac{\vec{x}}{r}\dd\mu
+  =\Omega_{4\pi}\,\kappa .
+\]
+
+读作：任何形如 $\kappa\vec{x}/r^3$ 的径向场，在参考球上的通量都等于“总面积乘 $\kappa$”，与具体是哪种力无关。
+
+这条引理被用了四次：引力（$\kappa=-Gm$）、库仑（$\kappa=q/\Omega_{4\pi}\eps$）、扇区化之后的带符号源、以及屏蔽核力（$\kappa$ 换成屏蔽值，\lean{nuclearStrength_flux}）。
+
+一条引理，四个实例。这就是“几何核相同”的全部内容。
+
+\section{“统一”到底统一了什么}
+
+现在可以回答那个大问题了：这个理论的“统一”，在形式化之后还剩下什么？
+
+剩下两样东西：
+
+第一，一套源强度代数。“强度 = 耦合 × 角密度”，三个扇区都服从。
+第二，一个几何核。反平方通量那一条引理，三个扇区共用。
+
+没剩下的，是更重要的东西：\emph{参数}。
+
+引力耦合 $G$、电磁耦合 $k_q$、核力耦合 $g$，在形式化里是三个独立的数。机器没有证明它们之间有任何关系；也没有证明“没有关系”——它只是把“有什么关系”这件事，留在了公理之外。
+
+所以，这个“统一”是\emph{记账的统一}，不是\emph{参数的统一}。
+
+记账的统一当然有价值：它让三本账用同一种格式，让一条引理能同时给三个扇区盖章。但它不产生新预言。三个数还是三个数；你测出 $G$，不能推出 $k_q$；你测出 $k_q$，不能推出 $g$。
+
+\section{一个漂亮的巧合}
+
+表里还有一行小字：当 $\mu=0$ 时，核力的屏蔽密度退回常数密度（\lean{screenedDensity_zero}）：
+
+\[
+  \rho\,e^{0}(1+0)=\rho .
+\]
+
+于是三个扇区在代数上完全重合：都是“耦合乘常数密度”。三条密度律，其实是一条，另外两条是它在不同参数下的样子。
+
+这个巧合很漂亮，也很危险。漂亮在于：它说明三个扇区确实共享同一个骨架。危险在于：它太容易被误读成“三个力本来是同一个力”。
+
+不是的。$\mu=0$ 是一个特殊的参数取值；真实的核力 $\mu>0$，它和引力、电磁的密度律不一样。把参数调成零让它们重合，就像把三个水龙头都拧到最大，发现水流一样大——这不能证明它们是同一个龙头。
+
+\section{那么，统一了吗？}
+
+统一了，但统一的是语法，不是语义。
+
+用一句话说：张祥前把三种力写进了同一个句式；机器验证了这个句式对三种力都成立；但机器没有找到任何一个共享的数，能把三种力真正连起来。
+
+这不是一个小结果。它把“统一”这个词，从一个模糊的许诺，变成了一个可以检查的清单：代数同不同？同。核同不同？同。参数同不同？不同。预言有没有？没有。
+
+清单列完，争论就可以往下走了：要么接受“语法统一”这个较弱的版本，要么去找那个还不存在的共享参数。后者是物理，不是形式化。
+
+\begin{technote}
+对应声明：\lean{sectorStrength}、\lean{angularDensity}、\lean{screenedDensity}、\lean{nuclearStrength}（\lean{SectorMerge.lean}）；
+\lean{gravity_is_sectorStrength}、\lean{uniform_density_strength}、
+\lean{mass_is_sectorStrength}、\lean{charge_is_sectorStrength}、\lean{nuclear_is_sectorStrength}；
+\lean{screenedDensity_zero} 给出 $\mu=0$ 时的退化；
+\lean{nuclearStrength_flux} 复用 \lean{inverse_square_flux}（\lean{CommonSourceLaw.lean}）。
+\end{technote}
+
+\begin{takeaway}
+\begin{itemize}
+  \item 三个扇区共用一套代数：“强度 = 耦合 × 角密度”，以及一条反平方通量核。
+  \item 它们不共用参数：$G$、$k_q$、$g$ 互相独立，机器没有证明任何关系。
+  \item 所以这是“记账的统一”，不是“参数的统一”；它解释了形式，没有产生新预言。
+\end{itemize}
+\end{takeaway}
