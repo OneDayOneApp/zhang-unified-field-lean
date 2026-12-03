@@ -6,7 +6,7 @@ Based on the [7th revised edition](https://zhangxiangqian.me/files/统一场论�
 
 This file is the **single canonical document**: scope and method, current status, formula-by-formula verification, the six substantive conclusions, the three-sector merge, the item-by-item checklist, and how to reproduce everything. The per-item index (Lean declaration, file, and hypotheses for each claim) is in [CHECKLIST.md](CHECKLIST.md) (in Chinese). The bottom-up dependency map (postulates to verdict, tree-shaped) is section 11 of [README.md](README.md) (in Chinese).
 
-Contents: 0 One-line conclusion · 1 Scope and method · 2 Status · 3 Formula-by-formula verification · 4 Six substantive conclusions · 5 Three-sector merge · 6 Item-by-item checklist · 7 One open item · 8 What this document does not claim · 9 Three criteria · 10 Reproducing and continuing.
+Contents: 0 One-line conclusion · 1 Scope and method · 2 Status · 3 Formula-by-formula verification · 4 Six substantive conclusions · 5 Three-sector merge · 6 Item-by-item checklist · 7 One open item · 8 What this document does not claim · 9 Three criteria · 10 Reproducing and continuing · 11 License.
 
 ---
 
@@ -306,3 +306,17 @@ Recommended order for further work:
 
 1. **P2-13** (large): the change of variables is done; integration by parts, the boundary limit and the distributional instantiation remain.
 2. To test whether "unification" still has content: add conservation constraints on `SectorSource` (e.g. the two counts are separately conserved) and see whether a testable cross-sector relation appears. This is currently the only unfalsified path to a new prediction.
+
+---
+
+## 11. License
+
+The **code and documentation** of this project are released under the [MIT License](LICENSE): use, modify and redistribute freely, including commercially, provided the copyright notice and the license text are retained. If you cite this work or build on it, please link to the repository:
+
+```
+https://github.com/OneDayOneApp/zhang-unified-field-lean
+```
+
+**Not covered by MIT**: the source material. The 7th-edition text of *Unified Field Theory* under `source/`, together with its figures and OCR output, is copyright the author, Zhang Xiangqian, and is used here only for transcription and verification; it will be removed on the author's or rights holder's request. The typeset edition under `tex/` is likewise derived from the original.
+
+The formalized theory itself belongs to its original author; the MIT grant here covers only the transcription and verification work — the Lean code and these documents.
