@@ -1,5 +1,8 @@
 # A Lean 4 Formalization of Zhang Xiangqian's *Unified Field Theory*
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Lean 4](https://img.shields.io/badge/Lean-4.33.1-blue.svg)](lean-toolchain)
+
 [中文](README.md) | **English**
 
 Based on the [7th revised edition](https://zhangxiangqian.me/files/统一场论（中理排版新）.pdf) (in Chinese), transcribed and checked line by line in Lean 4 + Mathlib.

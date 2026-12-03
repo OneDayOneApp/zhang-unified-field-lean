@@ -1,5 +1,8 @@
 # 张祥前《统一场论》的 Lean 4 形式化
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Lean 4](https://img.shields.io/badge/Lean-4.33.1-blue.svg)](lean-toolchain)
+
 [**中文**](README.md) | [English](README.en.md)
 
 以[第 7 版整理修订本](https://zhangxiangqian.me/files/统一场论（中理排版新）.pdf)为底本，用 Lean 4 + Mathlib 逐条转写并验证。
