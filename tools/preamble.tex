@@ -1,0 +1,54 @@
+% !TEX program = xelatex
+% ---------------------------------------------------------------------------
+%  《统一场论》第七版（张祥前）——由 source/统一场论第7版.docx 自动转写
+%  编译：xelatex 统一场论第7版.tex  （连续两遍以生成目录页码）
+% ---------------------------------------------------------------------------
+\documentclass[UTF8, fontset=mac, 11pt, a4paper]{ctexart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[a4paper, top=2.6cm, bottom=2.6cm, left=2.6cm, right=2.6cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+
+\hypersetup{
+  hidelinks,
+  bookmarksnumbered,
+  pdftitle={统一场论 第七版},
+  pdfauthor={张祥前},
+  pdfsubject={统一场论},
+}
+
+\pagestyle{plain}
+\linespread{1.45}
+\setlength{\parskip}{0.15em}
+
+% esint 未安装时的兜底（正文里的 ∯ 只出现两次）
+\providecommand{\oiint}{\oint}
+
+% 原文用“一，”“二，”自行编号，这里只加排版层级，不改文字
+\newcommand{\srcsection}[1]{%
+  \par\addvspace{1.8em plus 0.4em minus 0.2em}%
+  \phantomsection\addcontentsline{toc}{section}{#1}%
+  \noindent{\Large\bfseries #1}\par\nobreak\addvspace{0.5em}}
+
+\newcommand{\srcsectionstar}[1]{%
+  \par\addvspace{1.8em plus 0.4em minus 0.2em}%
+  \phantomsection\noindent{\Large\bfseries #1}\par\nobreak\addvspace{0.5em}}
+
+\newcommand{\srcsubsection}[1]{%
+  \par\addvspace{1.2em plus 0.3em minus 0.2em}%
+  \phantomsection\addcontentsline{toc}{subsection}{#1}%
+  \noindent{\large\bfseries #1}\par\nobreak\addvspace{0.3em}}
+
+\ctexset{
+  section/format = \Large\bfseries,
+  contentsname = {目\quad 录},
+}
+
+% 加宽的公式不溢出页边
+\setlength{\emergencystretch}{3em}
+\sloppy
