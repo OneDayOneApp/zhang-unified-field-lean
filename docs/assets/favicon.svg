@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="空间的雨">
+  <rect width="64" height="64" rx="14" fill="#2a6f7f"/>
+  <g stroke="#f7f4ec" stroke-width="4" stroke-linecap="round" opacity=".9">
+    <path d="M21 13 L13 33"/>
+    <path d="M33 11 L25 31"/>
+    <path d="M45 13 L37 33"/>
+  </g>
+  <path d="M32 38c0 0-9 9-9 14a9 9 0 0 0 18 0c0-5-9-14-9-14z" fill="#f7f4ec"/>
+</svg>
