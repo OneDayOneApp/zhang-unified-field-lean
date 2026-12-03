@@ -14,6 +14,9 @@ macOS 之外把 `空间的雨——统一场论形式化通俗读本.tex` 里的
 
 产物：`空间的雨——统一场论形式化通俗读本.pdf`。
 
+站点（`../docs/`）用的是 PDF 的 ASCII 副本 `docs/assets/spaces-rain.pdf`；
+书稿更新后，同步复制一份过去再提交，GitHub Pages 会自动重建。
+
 ## 结构
 
 | 部 | 章 | 内容 |
