@@ -9,7 +9,7 @@
 
 > **通俗读物**：面向普通读者的《空间的雨——给一个统一场论做机器体检》（[paper/空间的雨——统一场论形式化通俗读本.pdf](paper/空间的雨——统一场论形式化通俗读本.pdf)）。
 > 16 章，从故事讲起，不需要数学基础；技术细节收在灰色“技术注”里，可跳过。
-> **在线阅读**：<https://onedayoneapp.github.io/zhang-unified-field-lean/>
+> **在线阅读**：<https://itongxiaojun.github.io/zhang-unified-field-lean/>
 
 ## 证明完成度
 
@@ -912,7 +912,7 @@ lake env lean analysis/ExportDeps.lean       # 重新生成 analysis/deps.tsv
 本项目**代码与文档**采用 [MIT License](LICENSE)：可以自由使用、修改、分发，包括商业用途，只需保留版权声明与许可文本。引用或基于本仓库继续工作时，建议注明出处：
 
 ```
-https://github.com/OneDayOneApp/zhang-unified-field-lean
+https://github.com/itongxiaojun/zhang-unified-field-lean
 ```
 
 **不在 MIT 授权范围内**的是底本与转写素材：`source/` 下的《统一场论》第 7 版原文、其插图与 OCR 产物，版权归作者张祥前所有，仅用于本项目的转写与核验；作者或权利人要求即移除。`tex/` 下的排版稿同样以原作为底本。

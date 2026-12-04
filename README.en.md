@@ -317,7 +317,7 @@ Recommended order for further work:
 The **code and documentation** of this project are released under the [MIT License](LICENSE): use, modify and redistribute freely, including commercially, provided the copyright notice and the license text are retained. If you cite this work or build on it, please link to the repository:
 
 ```
-https://github.com/OneDayOneApp/zhang-unified-field-lean
+https://github.com/itongxiaojun/zhang-unified-field-lean
 ```
 
 **Not covered by MIT**: the source material. The 7th-edition text of *Unified Field Theory* under `source/`, together with its figures and OCR output, is copyright the author, Zhang Xiangqian, and is used here only for transcription and verification; it will be removed on the author's or rights holder's request. The typeset edition under `tex/` is likewise derived from the original.
